@@ -1,0 +1,20 @@
+// node options/_kit/try.cjs <theme>/<id> [theme/id ...]   opens each option in headless Chrome: page errors, a desktop and a phone picture, then its own check.cjs.
+// ONE BROWSER AT A TIME on this machine (8 GB): every use of Chrome goes through this file, which waits its turn. Never start Chrome another way.
+// check.cjs: module.exports = async ({ b, E, ck, sleep, url, shot }) => { ... }   E("js; return x") runs in the page with w = the generator; ck(name, ok, info).
+// --nocheck pictures only; --page <path> looks at any path, e.g. --page / for the menu (picture saved as options/_kit/page.png).
+const fs = require("fs"), path = require("path"), { spawn, spawnSync } = require("child_process"), { launch } = require("../../tests/cdp.cjs"), OPT = path.resolve(__dirname, ".."), LOCK = __dirname + "/.lock", args = process.argv.slice(2);
+const sleep = ms => new Promise(r => setTimeout(r, ms)), alive = p => { try { process.kill(p, 0); return true; } catch { return false; } }, busy = () => spawnSync("pgrep", ["-f", "scratchpad/run4.mjs"]).status === 0;
+async function lock() { for (;;) { if (!busy()) { try { fs.writeFileSync(LOCK, String(process.pid), { flag: "wx" }); return; } catch { const p = +fs.readFileSync(LOCK, "utf8") || 0; if (p && !alive(p)) { try { fs.unlinkSync(LOCK); } catch {} continue; } } } await sleep(1000 + Math.random() * 1000); } }
+(async () => {
+  await lock(); let bad = 0, b, srv; const end = () => { try { if (+fs.readFileSync(LOCK, "utf8") === process.pid) fs.unlinkSync(LOCK); } catch {} }; process.on("exit", end); for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { try { b && b.close(); srv && srv.kill(); } catch {} process.exit(1); });
+  const limit = setTimeout(() => { console.log("FAIL took over 4 minutes: stopped, so others can have the browser"); try { b.close(); srv.kill(); } catch {} setTimeout(() => process.exit(1), 500); }, 240000);
+  const port = 8800 + process.pid % 90; srv = spawn("node", [OPT + "/serve.mjs", port], { stdio: ["ignore", "pipe", "inherit"] }); await new Promise((r, j) => { srv.stdout.once("data", r); srv.once("exit", () => j(new Error("server did not start"))); });
+  const ck = (n, ok, i) => { console.log((ok ? "ok   " : "FAIL ") + n + (i != null ? "  " + (typeof i === "string" ? i : JSON.stringify(i)) : "")); if (!ok) bad++; };
+  try { const pi = args.indexOf("--page"), U = `http://127.0.0.1:${port}`;
+    if (pi >= 0) { b = await launch({ width: 1300, height: 950 }); await b.goto(U + args[pi + 1]); await sleep(1200); await b.shot(__dirname + "/page.png"); ck("no page errors", !b.errors.length, b.errors.join(" | ").slice(0, 600)); console.log(__dirname + "/page.png"); }
+    else for (const id of args.filter(a => a[0] !== "-")) { console.log("== " + id); b = await launch({ width: 1300, height: 950 }); const dir = path.join(OPT, id), url = `${U}/try/${id}/`, E = s => b.eval(`(async () => { const w = SynthKit.widgets.find(w => w.kind === "ambient"); ${s} })()`), shot = n => b.shot(path.join(dir, n));
+      await b.goto(url); await sleep(1000); await E(`if (!w.isPlaying()) w.start();`); await sleep(2500); await E(`scrollTo(0, 0)`); await shot("shot.png"); if (!args.includes("--nocheck") && fs.existsSync(dir + "/check.cjs")) { delete require.cache[dir + "/check.cjs"]; try { await require(dir + "/check.cjs")({ b, E, ck, sleep, url, shot }); } catch (e) { ck("check.cjs ran to the end", false, e.message.slice(0, 500)); } }
+      await b.resize(390, 844); await b.goto(url); await sleep(1000); await E(`if (!w.isPlaying()) w.start();`); await sleep(2000); await E(`scrollTo(0, 0)`); await shot("phone.png"); ck("phone: no sideways scroll", await b.eval("document.documentElement.scrollWidth <= innerWidth")); ck("no page errors", !b.errors.length, b.errors.join(" | ").slice(0, 600)); const miss = b.failed.filter(x => /^[45]/.test(x)); ck("nothing missing", !miss.length, miss.slice(0, 4)); await b.close(); b = null; }
+  } catch (e) { ck("ran to the end", false, e.message.slice(0, 600)); }
+  clearTimeout(limit); if (b) await b.close(); srv.kill(); console.log(bad ? bad + " FAILED" : "all ok"); process.exit(bad ? 1 : 0);
+})();

@@ -1,0 +1,22 @@
+{
+ "title": "When do they meet again?",
+ "line": "Choose two or three loop lengths, guess when they all start together again, then hear if you were right.",
+ "how": "Press “⭕ Two loops: when do they meet?”. Set the lengths and type a guess, or answer questions and puzzles. Press Play to hear the loops and watch the marks line up; after the answer you can jump to just before they meet. At the foot, the same sum is done for the loops in your own piece.",
+ "size": "Medium change",
+ "goodFor": [
+  "Why unequal loops keep changing",
+  "A lesson shared with mathematics (lowest common multiple)"
+ ],
+ "limits": [
+  "Loop lengths are whole seconds from 2 to 12.",
+  "For your own piece the lengths are rounded to a tenth of a second first; the page says so."
+ ],
+ "checked": [
+  "All 1,452 pairs and threes of lengths, counted second by second, agree with the answer it gives.",
+  "The notes the generator really plays for 3 s and 4 s meet at 0 and 12 seconds and not between; 9 s and 11 s meet at 99.",
+  "Every puzzle has an answer."
+ ],
+ "notChecked": [
+  "Whether the wording is clear to a twelve-year-old."
+ ]
+}

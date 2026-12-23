@@ -1,0 +1,29 @@
+{
+ "title": "Simple screen",
+ "line": "Pick a scene, then shape it with six sliders, a key and a scale.",
+ "how": "Each picture is a preset, drawn from its own settings: a ring for each loop, a disc for the drone, marks for the noise. Press one and the sound glides there. Pace, Distance and Light each move several of the panel's knobs together. More, beside each slider, opens the panel's own controls for it, and Undo my changes goes back to the scene as it came.",
+ "size": "Medium change",
+ "goodFor": [
+  "Starting quickly, or handing it to a student",
+  "Practice, when you want a sound and not a synthesizer"
+ ],
+ "limits": [
+  "No wind chimes, cell or long piece slider here: they come with a scene or from the full panel.",
+  "Weather and Drone move the first layer only; layers you added on the panel keep their own levels.",
+  "Changing Pace fades in a new set of loops, so they start again from the beginning.",
+  "The screen opens by itself each time; it does not yet remember whether you last used the panel.",
+  "Shares one file, options/displays/_front/front.js, with the other front screens here."
+ ],
+ "checked": [
+  "Drone slider changes the measured drone level",
+  "Pace, Distance and Light land where you put them, and the panel's knobs move with them",
+  "Changes made on the panel show here",
+  "A slider moved while a scene is still gliding in is kept",
+  "Undo, scale buttons, More (opens the panel's own module and puts it back), Stop, Full panel and back"
+ ],
+ "notChecked": [
+  "How it feels and sounds to a person",
+  "A real phone or tablet, and touch (only a 390 px wide window was looked at)",
+  "Safari and Firefox"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "Plain words",
+ "line": "Say what you want, such as “darker, and a bit more reverb”, and see which controls it moved and why.",
+ "how": "Press Plain words, then type what you want or press a word. A little, Some and A lot set the size of the step for the buttons. Each control it moved is listed with its old and new value and the reason; you can put any one back, or keep it still so no word moves it again. You can aim a word at one sound: “brighter drone”, “less noise”, “no chimes”.",
+ "size": "Medium change",
+ "goodFor": [
+  "Changing a sound when you don't know which knob does it",
+  "Learning what the knobs do, from the reasons beside them",
+  "Students who have words for a sound but not the settings"
+ ],
+ "limits": [
+  "It matches words from a fixed list; it does not understand whole sentences. It says so when it does not know a word.",
+  "English only.",
+  "Changing how many notes or how fast starts the loops again, with a cross-fade.",
+  "The size of each step is my judgement and may need adjusting by ear."
+ ],
+ "checked": [
+  "Twelve phrases are read correctly, among them “too dark”, “brighter drone” and “no chimes”",
+  "“A lot darker” lowers the share of treble by more than 3 dB; “emptier” leaves fewer notes in the loops",
+  "Every word moves at least one control and stays in range; added layers move too",
+  "Taking back twice restores every setting; one control can be put back by itself; Keep still works"
+ ],
+ "notChecked": [
+  "A real phone or tablet (only a 390-pixel window in desktop Chrome)",
+  "Whether each word sounds like what it says: only darker and emptier were tested on the sound or the notes",
+  "Whether the step sizes suit your ear",
+  "Phrases other than the ones tried"
+ ]
+}

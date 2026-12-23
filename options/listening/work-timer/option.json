@@ -1,0 +1,25 @@
+{
+ "title": "Work timer",
+ "line": "Hear how far on you are: one loop when you start, all of them when it is nearly time for a break.",
+ "how": "Press Work timer, set the work, the break and the number of rounds, and choose what breaks sound like. Each work stretch starts with one tape loop and the others join at even times; the break is another sound. No bell and no screen to watch, though the tab shows the time left.",
+ "size": "Medium change",
+ "goodFor": [
+  "Homework, practice and marking",
+  "A class working quietly: they hear the time too",
+  "A computer, with the app in the background"
+ ],
+ "limits": [
+  "Works best with five or more loops; with one or two you hear only the breaks",
+  "Changes you make to the controls while it runs are lost at the end"
+ ],
+ "checked": [
+  "Two rounds with a clock moved by hand: the loops join at each seventh of the time, and the faders in the sound itself follow",
+  "The break is the chosen preset; work returns with one loop; pause, skip and end",
+  "Your settings exactly as before at the end"
+ ],
+ "notChecked": [
+  "Whether people notice the loops joining while they work",
+  "A whole session in real time",
+  "On an iPhone, whether the sound goes on with the screen locked. The documents disagree: MDN says locking interrupts Web Audio in Safari, WebKit marks that bug as fixed (about iOS 17.5)."
+ ]
+}

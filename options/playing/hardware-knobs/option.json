@@ -1,0 +1,31 @@
+{
+ "title": "Hardware knobs",
+ "line": "Move any control with a knob, fader, pedal or button on your MIDI hardware.",
+ "how": "Press Hardware beside Play, then Connect MIDI. Press Link a knob, move a control on the screen, then move a knob on the hardware: they are joined, and you can go straight on to the next pair. Set up 8 faders asks for the usual eight in turn. Each link has its own range (from above to turns it upside down), and links are remembered.",
+ "size": "Medium change",
+ "goodFor": [
+  "Mixing the loops, drone, noise and effects by hand while you play",
+  "A foot switch for Go, Freeze or Play / Stop",
+  "Moving several controls at once from one knob",
+  "Working without looking at the screen"
+ ],
+ "limits": [
+  "MIDI works in Chrome and Edge, not on an iPhone or iPad.",
+  "Stop does not disconnect the hardware, because one of its buttons may be your Play button. Press Disconnect to let it go.",
+  "One set of links, kept in this browser. They cannot be exported yet.",
+  "Cells on the cell board and the drone's single voices cannot be linked."
+ ],
+ "checked": [
+  "All with made-up MIDI messages: linking a knob, a pitch-wheel fader, an endless knob, a button and a loop's volume",
+  "A dragged control on screen is recognised; the sound itself follows the fader (reverb, loop 2)",
+  "Waiting until the fader passes the value, ranges upside down, one knob on two controls, the eight-fader setup",
+  "Changes on Cued: a fader only marks the change until Go",
+  "Values sent back to the hardware once, and not echoed to the fader that moved",
+  "Nothing is asked for until Connect; Disconnect closes the devices"
+ ],
+ "notChecked": [
+  "Any real hardware, the MODX and the X32 included. I have not checked what their knobs and faders send, or what the X32 needs switched on to send MIDI over USB",
+  "Motor faders and light rings following the screen",
+  "That iPhone and iPad browsers have no MIDI (from memory)"
+ ]
+}

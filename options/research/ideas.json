@@ -1,0 +1,104 @@
+[
+ {
+  "title": "Parts that listen to each other",
+  "line": "A switch for each pair: when a bell rings, the loops hold back for a moment; when the cell speaks, the drone gets brighter; when the noise swells, the chimes answer. Today the parts share a clock and a key but never react. In Scape, the elements respond to one another and change mood together.",
+  "size": "Large change",
+  "source": "https://generativemusic.com/scape.html"
+ },
+ {
+  "title": "Catch that: it was already recording",
+  "line": "Keep the last two or three minutes of sound all the time, so one press saves what you have just heard, or turns it into a loop. Record take has to be started beforehand. The MOOD MKII pedal's looper records continuously until you switch it on.",
+  "size": "Medium change",
+  "source": "https://www.chasebliss.com/mood-mkii"
+ },
+ {
+  "title": "Music that knows the hour",
+  "line": "A day-long curve over your own preset: brighter in the morning, fewer and slower notes late at night. It could also pick Program steps by the clock. The app of Reflection does this with harmony, note density and speed.",
+  "size": "Medium change",
+  "source": "https://factmag.com/2016/12/15/brian-eno-reflection-generative-music-app-endless"
+ },
+ {
+  "title": "Touch to plant a note",
+  "line": "A full-screen pad: touch it and the note sounds, always in the scale, then keeps coming back as a loop that slowly fades or changes. Leave it alone and the generator takes over. Bloom is built on tapping, with a player that takes over when idle.",
+  "size": "Medium change",
+  "source": "https://generativemusic.com/bloom.html"
+ },
+ {
+  "title": "A grain cloud you steer by hand",
+  "line": "Record a few seconds, or catch some of the generator, and see it as a waveform. Drag one or more clouds over it; each plays tiny pieces of what lies under it, and your movement can be recorded and repeated. The fancy delay's cloud cannot be aimed. Borderlands works this way.",
+  "size": "Large change",
+  "source": "https://www.soundonsound.com/reviews/borderlands-granular"
+ },
+ {
+  "title": "Play the generator's strings with your own sound",
+  "line": "Your microphone or line input sets a bank of tuned strings ringing in the generator's key, so tapping, breath or a guitar chord comes out as harmony. Today the microphone only reaches the tape. Rings is a resonator that turns any click or noise into pitch.",
+  "size": "Medium change",
+  "source": "https://pichenettes.github.io/mutable-instruments-documentation/modules/rings/manual/"
+ },
+ {
+  "title": "Teach it your scale by playing",
+  "line": "Play about fifty notes; it counts which you use most and favours those. One slider then thins the choice down from all the notes to the main one. Scale is a fixed list of seven now. Marbles learns a scale and its important notes this way.",
+  "size": "Medium change",
+  "source": "https://pichenettes.github.io/mutable-instruments-documentation/modules/marbles/manual/"
+ },
+ {
+  "title": "Wander: one button that keeps it moving",
+  "line": "Every level that is up drifts gently by itself inside a range you set, with no LFO to set up. The LFOs can do this already, one amount at a time. A Soft Murmur has it as a single switch called Meander.",
+  "size": "Small change",
+  "source": "https://apps.apple.com/us/app/a-soft-murmur/id1175522255"
+ },
+ {
+  "title": "A bell that marks the time",
+  "line": "One of the generator's temple bells rings every so many minutes, at random within a range (5 to 15), or alternates 25 and 5 for work and rest. Useful for practice and for a class. myNoise offers all three.",
+  "size": "Small change",
+  "source": "https://mynoise.net/NoiseMachines/help.php"
+ },
+ {
+  "title": "Half speed, with the room as well",
+  "line": "One control drops the loops, the tape and the reverb together, in musical steps (a fifth, an octave), as if the whole recording slowed down. On the MOOD MKII one Clock knob moves both halves of the pedal in harmonised steps.",
+  "size": "Large change",
+  "source": "https://www.chasebliss.com/mood-mkii"
+ },
+ {
+  "title": "Print the damage into the loop",
+  "line": "Catch a loop, then choose an effect and let it be recorded into the loop on every pass, so the change is permanent and builds up; step back through the layers if it goes too far. Wear here only darkens and drops notes, and cannot be steered. Blooper calls it Additive mode.",
+  "size": "Large change",
+  "source": "https://vintageking.com/cdn/shop/files/chase-bliss-blooper-manual.pdf"
+ },
+ {
+  "title": "Surprise me, near or far",
+  "line": "A dice button with a distance: a little different, a cousin, or a stranger, with one step back if you preferred the last one. Any section can be locked. Today you can only pick from fixed presets. Scape makes random scapes.",
+  "size": "Small change",
+  "source": "https://generativemusic.com/scape.html"
+ },
+ {
+  "title": "Turn words into a melody",
+  "line": "Type a name or a line of a poem and it becomes a cell, always the same for the same words; the chances then vary it. A good first step for students. Wotja turns written phrases into melodies.",
+  "size": "Small change",
+  "source": "https://apps.apple.com/us/app/wotja-live-generative-music/id1344821101"
+ },
+ {
+  "title": "Only now and then",
+  "line": "Parts, or a change of scale, that appear only when slow movements happen to meet: LFO 2 is high while LFO 5 is low. It gives a long piece rare events instead of steady drift. VCV Rack users do this with comparators and other logic modules to keep a patch changing for half an hour.",
+  "size": "Medium change",
+  "source": "https://community.vcvrack.com/t/the-ever-changing-generative-patch-challenge/20888"
+ },
+ {
+  "title": "Fit it to my ears and headphones",
+  "line": "Set ten quiet noise bands until each is just heard, and the generator corrects for the result. The app can already fit itself to known speakers, not to a listener. myNoise has this, with a gentler setting for people with hearing loss.",
+  "size": "Medium change",
+  "source": "https://mynoise.net/calibration.php"
+ },
+ {
+  "title": "Play and stop from the keyboard's media keys",
+  "line": "Headphone buttons, media keys and the lock screen start and stop it and show the preset's name. Nothing in the app does this yet. It was an open request on Generative.fm.",
+  "size": "Small change",
+  "source": "https://github.com/generativefm/generative.fm/issues"
+ },
+ {
+  "title": "What am I hearing?",
+  "line": "A short live caption: which loop just played, which parts are resting, what is about to change and why. Only the cell explains itself now. An open request on Generative.fm asked for an explanation of how the music is made.",
+  "size": "Medium change",
+  "source": "https://github.com/generativefm/generative.fm/issues"
+ }
+]

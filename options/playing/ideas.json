@@ -1,0 +1,10 @@
+[
+{"title":"Play the loops on the MODX","line":"Send the notes of each tape loop, the cells and the long piece out over USB MIDI, a channel each, so the keyboard plays them with its own sounds and the generator keeps the drone, noise and effects. The generator already names every note as it plays it, for recorded takes, so the place to hook in exists.","size":"Medium change"},
+{"title":"Each part on its own desk channels","line":"Drone, noise, loops, effects and your own playing out of separate outputs of a multi-channel interface such as a digital desk, to mix on real faders. The music site's band already has an outputs panel of this kind to copy from.","size":"Large change"},
+{"title":"One more layer on the same loop","line":"Overdub in My loops: play on top of a loop that is already going round. It needs the round trip of the sound card measured first, so the new layer lands where you played it.","size":"Medium change"},
+{"title":"Loops that are still there tomorrow","line":"Keep the loops of My loops in the browser's storage and save a set of them with a preset. A minute of sound is about 6 MB, so it needs a list where you can throw old ones away.","size":"Medium change"},
+{"title":"It answers you","line":"When you pause, the generator plays your last phrase back changed (backwards, stretched, moved along the scale), using the cell's own ways of varying, then waits for you again.","size":"Medium change"},
+{"title":"Swell with your playing","line":"How loud you play moves one or more settings: the drone steps back while you play and rises when you stop, or the reverb opens as you dig in.","size":"Small change"},
+{"title":"Hardware sets","line":"Several sets of linked knobs with names (one for the desk, one for the keyboard), and export them as a file to take to another computer.","size":"Small change"},
+{"title":"Two players, one room","line":"Two devices on the same network share the key, the scale and the scene, so a student on a tablet plays Touch notes inside your sound. It needs a small program running on one of the computers.","size":"Large change"}
+]

@@ -1,0 +1,25 @@
+{
+ "title": "Share as a link",
+ "line": "Send your sound as a link that holds all its settings, with nothing on a server.",
+ "how": "Press Share, name it if you like, and copy or send the link. Whoever opens it sees the name and the sound in words, and nothing changes until they press Play it; then they can keep it in Mine or go back to what they had. A link can also be pasted into the box.",
+ "size": "Small change",
+ "goodFor": [
+  "Giving a class a sound to start from",
+  "Moving a sound from computer to phone",
+  "Keeping sounds in a notebook or a message"
+ ],
+ "limits": [
+  "It is the settings, not a recording: chimes and chance fall differently each time",
+  "Not in the link: the cell board, the program, the Stop and Transition choices",
+  "On an iPhone a link probably opens in the browser, not in the installed app: paste it in the app instead",
+  "Needs the app to have an address of its own on the web"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "Sending from a real phone",
+  "Whether every messaging app keeps a long link whole"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Save a long piece",
+ "line": "Make a sound file of 5 minutes to an hour from the settings you have, faster than playing it.",
+ "how": "Press Save a long piece, choose a length and a small (AAC) or exact (WAV) file. The size is shown first, and the time after the first one has been made. You see the piece being drawn, hear it there, and save it. The sound you are playing can go on.",
+ "size": "Large change",
+ "goodFor": [
+  "A car, a hall, a speaker or a player that has no browser",
+  "Music under a video or an assembly",
+  "Phones that stop the app when they are locked"
+ ],
+ "limits": [
+  "Uses the settings as they are now: the Program is not played",
+  "Made in parts of 3 minutes that cross-fade over 10 seconds; the loops go on in their places, but chimes, cells and tape delay start again",
+  "Does not work in Firefox, which cannot pause a render; small files need Safari 26 or Chrome",
+  "An hour as WAV is about 635 MB",
+  "Some players show the length of an AAC file a little wrong"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "30 minutes and an hour: only 6:20 was made, the rest is worked out from its speed",
+  "On a phone: speed, memory and heat",
+  "Opening the .aac file in other players",
+  "How the joins sound to a person; only the level was measured"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "Night",
+ "line": "Fall asleep to a sound that empties out, and wake to it coming back.",
+ "how": "Press Night, choose how long the fade takes, whether a whisper or silence follows, and when it should be back. The loops leave one at a time, what is left gets darker, and only then does it get quieter; the morning is the same in reverse. The picture shows the whole night, with the middle drawn shorter than it is. Afterwards your settings are as you left them.",
+ "size": "Medium change",
+ "goodFor": [
+  "Sleep",
+  "A slow start to the day",
+  "Ending a lesson or a yoga class gradually: no wake time, 10 minutes"
+ ],
+ "limits": [
+  "Not an alarm clock",
+  "The app has to stay open all night, with the device charging",
+  "After 30 seconds of silence Chrome slows a hidden page's timers, later to once a minute, so after Silence the morning can be late; on a phone it may not come. A whisper avoids the first of these",
+  "Changes you make to the controls while it runs are lost at the end"
+ ],
+ "checked": [
+  "A whole night with a clock moved by hand, the sound measured at five points: loops, brightness, loudness",
+  "Silence is silent and comes back; with no wake time it stops",
+  "All settings exactly as before: at the wake time, on End, and when it stops by itself",
+  "Read: developer.chrome.com/blog/timer-throttling-in-chrome-88; developer.mozilla.org Page_Visibility_API, Screen_Wake_Lock_API"
+ ],
+ "notChecked": [
+  "A real night, on any device",
+  "On an iPhone, whether the sound goes on with the screen locked. The documents disagree: MDN says locking interrupts Web Audio in Safari, WebKit marks that bug as fixed (about iOS 17.5).",
+  "Whether it helps anyone sleep",
+  "Whether the whisper is the right loudness in a quiet bedroom"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Catch a moment",
+ "line": "Press a pad when you like what you hear and the last few seconds stay in the air for as long as you want, while the rest goes on.",
+ "how": "Press Play, wait for something you like, and press a pad. Press it again to let it fade. Stack up to four, and give each a level or an octave up or down. Movement goes from still to all over. “By itself” catches every 20 seconds to 2 minutes and lets old ones go. With the keyboard on a pad, 1 to 4 press the pads.",
+ "size": "Medium change",
+ "goodFor": [
+  "Playing the generator as an instrument",
+  "Holding a chord under a solo",
+  "Music that grows out of itself"
+ ],
+ "limits": [
+  "Caught sound is not saved with presets, and Stop empties the pads.",
+  "At most 10 seconds each.",
+  "Catching a single short note with Movement at still can pulse or come out quiet.",
+  "A little of a held pad gets into the next catch through the reverb."
+ ],
+ "checked": [
+  "A catch comes out near the level of the other parts, stays when the rest is off and does not grow over 12 seconds",
+  "One drone note comes back at its own pitch, and an octave higher with Octave up",
+  "Letting go is silent; catching silence says so; it catches by itself",
+  "Four pads at once keep time; the sound code for one pad took about 1% of one core",
+  "Stop and ring, Hard stop"
+ ],
+ "notChecked": [
+  "Nobody has listened to it yet. Listen for: whether a held moment flutters or sounds like a stuck CD; whether piano notes turn into a smooth pad or a stutter; whether catching over an old pad is smooth.",
+  "A real phone, and holding a pad for many minutes."
+ ]
+}

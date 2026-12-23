@@ -1,0 +1,33 @@
+{
+ "title": "My loops",
+ "line": "Record what you play as a tape loop of its own length, up to six at once, going round inside the generator.",
+ "how": "Press My loops beside Play, then Record a loop (or the space bar, a page-turner pedal, or a sustain pedal over MIDI), and press again to close it: it carries on from there. For free hands, let it start with your first note and close when you pause. Press a reel to mute it; run it at half speed or backwards; let loops stay or fade over 12 or 4 rounds. You can also record what the generator is playing at that moment.",
+ "size": "Large change",
+ "goodFor": [
+  "Frippertronics with loops of different lengths, which drift against each other",
+  "Guitar or voice on your own, with Quiet the rest",
+  "Catching a good moment of the generator and keeping it going"
+ ],
+ "limits": [
+  "A loop is mono and a minute at most.",
+  "You cannot add a second pass onto the same loop: record another one instead.",
+  "Loops are lost when the page is reloaded. Save writes one as a WAV file.",
+  "Your loops are in a recorded take as you hear them, but not in presets or the Program."
+ ],
+ "checked": [
+  "All with made-up tones in place of a microphone: the loop has the length that was played, and the join in a held tone is no rougher than the tone itself",
+  "A note in a 1.8-second loop comes back once a round, within 30 ms",
+  "Half speed is an octave down; Backwards turns round where the loop is",
+  "Hands free: starts on the first note, closes after a two-second pause",
+  "Recording what the generator plays",
+  "Mute, Undo, Fade in 4 rounds, Quiet the rest; the loops reach the reverb and the tape",
+  "Nothing is asked for until Record; Stop lets the microphone go and silences the loops, and Play brings the loops back",
+  "Save writes a sound file of the right length; a made-up sustain pedal starts and closes a loop; Hear me in the reverb does nothing until pressed"
+ ],
+ "notChecked": [
+  "A real microphone or guitar. The loudness that counts as a first note or a pause is a fixed guess: a noisy amp may never count as a pause",
+  "The time your sound card adds: it does not change a loop's length, but what you hear live and the loop may sit slightly apart",
+  "A real pedal, and picking one channel of an interface with many: the list is there, but no such device was connected",
+  "A full minute-long loop, and six loops on a phone"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "title": "What is sounding",
+ "line": "See a card for each sound you hear, and mute it, hear it alone or change its character.",
+ "how": "Every card says in words what the sound is and draws its level over the last seconds. Press Only this to find out which sound is which. Silent sounds wait underneath: press one to bring it in. The bottom row shows reverb, echo and delay, with a button for each sound that goes to it, which does the main job of Routing.",
+ "size": "Medium change",
+ "goodFor": [
+  "Finding out what is making a sound",
+  "A replacement for Routing: choose which sounds get reverb, echo or delay"
+ ],
+ "limits": [
+  "The effect buttons switch a sound on or off; amounts in between stay in the panel's Routing.",
+  "Cells playing on the cell board, the tape delay system and the cymbals have no card.",
+  "Mute and Only this remember the old levels only while the page is open.",
+  "The screen opens by itself each time; it does not yet remember whether you last used the panel.",
+  "Shares one file, options/displays/_front/front.js, with the other front screens here."
+ ],
+ "checked": [
+  "Mute lowers the measured level by more than 25 dB, and Unmute restores it exactly",
+  "Only this, and everything back as it was",
+  "Bringing in the wind chimes",
+  "Taking the noise off the reverb closes that path in the sound",
+  "Switching one loop off",
+  "Layers added or muted on the panel show here",
+  "All its controls opens the right layer and puts it back"
+ ],
+ "notChecked": [
+  "How it feels and sounds to a person",
+  "A real phone or tablet, and touch (only a 390 px wide window was looked at)",
+  "Safari and Firefox",
+  "Whether the descriptions in words match what you hear"
+ ]
+}

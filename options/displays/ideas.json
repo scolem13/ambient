@@ -1,0 +1,27 @@
+[
+ {
+  "title": "A map of the presets",
+  "line": "Every preset is a place on a map, from still to busy and from dark to bright. Drag a pin between them to blend, or draw a path and let the sound travel it for an hour.",
+  "size": "Large change"
+ },
+ {
+  "title": "One front door for all the screens",
+  "line": "A small menu to switch between Simple, What is sounding, Score and the full panel, which opens next time on the one you used last.",
+  "size": "Small change"
+ },
+ {
+  "title": "Music stand screen",
+  "line": "Very large type to read from your instrument: the key, the notes that fit, and how long until the next change, turned by a page pedal.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Keep the score",
+  "line": "Save the last ten minutes of the Score as notation you can print or open on the Notation page.",
+  "size": "Medium change"
+ },
+ {
+  "title": "What is sounding, in place of Routing",
+  "line": "Use only its bottom row (reverb, echo, delay, and who goes there) as the Routing display in the panel.",
+  "size": "Small change"
+ }
+]

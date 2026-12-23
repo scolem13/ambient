@@ -1,0 +1,44 @@
+[
+ {
+  "title": "One Listen button",
+  "line": "If you take more than one of these, put Player, Night, Work timer, Share and Save behind a single button, with Player as the front screen and the rest reached from it, so the top row stays short.",
+  "size": "Small change"
+ },
+ {
+  "title": "A page that says what your phone can do",
+  "line": "Plays a tone, asks you to lock the screen for a minute, and then shows whether the sound really went on. It would settle the question nobody can answer from a desk, for every phone that opens it.",
+  "size": "Small change",
+  "source": "https://bugs.webkit.org/show_bug.cgi?id=261554"
+ },
+ {
+  "title": "The sound through an audio player element",
+  "line": "Send the generator's output through the page's own <audio> element instead of playing a silent one beside it. Phones may treat that more like music, but it can add delay. Try it only if the lock-screen test fails.",
+  "size": "Small change"
+ },
+ {
+  "title": "Night finishes as a file",
+  "line": "Make the whole night (fade, whisper, morning) as one sound file, so it works on a phone that will not keep the app awake. It joins Night to Save a long piece; at the speed measured here, eight hours would take nearly two hours to make.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Links that carry a whole program",
+  "line": "Share the Program too: the steps, the times and the presets they use, in one link.",
+  "size": "Medium change"
+ },
+ {
+  "title": "The same sound at the same moment",
+  "line": "A link with a start time in it: everyone who opens it hears the loops at the same place, in different rooms, with no server. The Long piece already counts from a fixed date in this way.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Breathing pace",
+  "line": "The noise swells and falls at a speed you choose, and slows a little over ten minutes, with one large shape on the screen to follow. No claim about health.",
+  "size": "Small change"
+ },
+ {
+  "title": "Shortcuts on the app's icon",
+  "line": "Hold the app's icon to go straight to Night or Player. It is a list in the app's manifest file; not every phone shows it.",
+  "size": "Small change",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/shortcuts"
+ }
+]

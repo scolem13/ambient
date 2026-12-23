@@ -1,0 +1,29 @@
+{
+ "title": "Player",
+ "line": "Listen from one screen with a large play button, a few sounds and a stop time, and use the phone's lock-screen buttons.",
+ "how": "On a phone the app opens on this screen; on a computer press Player. The rings are the real tape loops: a dot sounds as it passes the top. Choose a sound and it glides there in six seconds; Stop after fades the last fifth of the time. All controls goes back to the whole app, and the phone then remembers that.",
+ "size": "Medium change",
+ "goodFor": [
+  "People who only want to listen",
+  "Phones",
+  "Going to sleep or working without looking at knobs"
+ ],
+ "limits": [
+  "Lock-screen buttons need a playing audio file, so a silent one runs beside the sound",
+  "Pause starts the loops again from the beginning when you go on",
+  "It offers six of the built-in presets and all of yours"
+ ],
+ "checked": [
+  "Plays; the sounds change to the right settings; your own settings stay as the first choice",
+  "Next, Pause and Play as the lock screen would call them",
+  "The stop time, with a clock moved by hand: full until the last 5 minutes of 30, then fading, then stopped",
+  "If the device holds the sound back, it says so and Play goes on",
+  "Fits 390 x 844, 320 x 568 and 844 x 390",
+  "Read: developer.mozilla.org Media_Session_API, MediaSession/setPositionState, AudioContext/state; web.dev/articles/media-session (Chrome shows the buttons only for media of 5 seconds or more); bugs.webkit.org 261554, 237878, 198277"
+ ],
+ "notChecked": [
+  "A real phone: the lock screen, the buttons of headphones, battery use",
+  "On an iPhone, whether the sound goes on with the screen locked. The documents disagree: MDN says locking interrupts Web Audio in Safari, WebKit marks that bug as fixed (about iOS 17.5).",
+  "How the colours look in the dark"
+ ]
+}

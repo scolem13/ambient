@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Take my piece apart",
+  "line": "The listening game with the student’s own piece. It would first measure each part and leave out those that are covered by others.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Swap and describe",
+  "line": "One student makes a small change in secret; a partner listens to before and after and describes it in words, then the card shows what really moved.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Listening map",
+  "line": "Listen to a two-minute piece and draw how full it is with a finger; then lay the line over the measured loudness.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Same notes, other scale",
+  "line": "Two versions of one piece that differ only in the scale. Which one has the lower third? Which one feels like home?",
+  "size": "Small change"
+ },
+ {
+  "title": "Word bank",
+  "line": "Short cards for drone, loop, texture, timbre, reverb: one plain sentence and one sound each, opened from any word in the app.",
+  "size": "Small change"
+ },
+ {
+  "title": "Class exhibition",
+  "line": "The teacher imports everyone’s saved files and plays them in order, with the title and the student’s own sentence on the screen.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Process log",
+  "line": "Save a short version after each working session with one sentence on what changed and why; print the whole list for a portfolio.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Links to the lessons",
+  "line": "Each part of the panel links to the music site’s lesson on it (reverb, LFO, noise, delay).",
+  "size": "Small change"
+ }
+]

@@ -1,0 +1,30 @@
+{
+ "title": "One mixer for everything",
+ "line": "Balance every drone layer, noise layer, loop, cell, chime and effect on one desk, with mute, solo and meters.",
+ "how": "Press Mixer beside Play; it opens at the foot and the panel stays in reach above it. M silences a channel and S plays it with its effects, across the whole mix (unlike the S in the Noise and Drone panels, which only hushes that panel's other layers). Faders are marked in dB; double-click for 0 dB. Press a channel's name to go to its controls, and ＋ to add a layer.",
+ "size": "Medium change",
+ "goodFor": [
+  "Getting the balance right by ear, as on the X32",
+  "Finding which sound is causing a problem: solo it",
+  "Seeing that a loop is playing but too soft to hear"
+ ],
+ "limits": [
+  "Mute and solo are not saved in presets, except a layer's own mute, which the app already saves.",
+  "The tape delay return has a fader but no mute or meter: the app does not give access to that point.",
+  "No pan, and no EQ on a channel.",
+  "It does not talk to the X32 itself; see the ideas below."
+ ],
+ "checked": [
+  "Measured at the channels: soloing a noise layer silences the drones and keeps it; muting a loop silences only that loop",
+  "A muted loop stays muted when the preset changes, and mutes hold after Stop and Play",
+  "Mute and solo change no setting",
+  "The Reverb fader moves the Reverb control and reads −6.0 at half"
+ ],
+ "notChecked": [
+  "A real phone or tablet (only a 390-pixel window in desktop Chrome)",
+  "That the fader travel feels like the X32's: the curve is from memory",
+  "The meters against a real meter",
+  "Mute on the Reverb, Tape echo and Fancy delay returns was not measured",
+  "Dragging the faders by touch"
+ ]
+}

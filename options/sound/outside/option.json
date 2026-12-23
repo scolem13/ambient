@@ -1,0 +1,26 @@
+{
+ "title": "Outside: rain, crickets, frogs, birds",
+ "line": "Put the music by a pond at night, under a tin roof or in a cave, with rain made of single drops and creatures that call to each other.",
+ "how": "Open it and press Play, then choose a place (Night by a pond, Dawn, Rain on leaves, Under a tin roof, Cave, Rain in the key). Turn up Rain, Crickets, Frogs or Birds; Temperature sets how fast the crickets chirp. “Pitch of the drops” can tune every drop to the key. Under Time, choose a night in 10, 30 or 60 minutes: frogs when it is dark, a shower, then birds at first light.",
+ "size": "Medium change",
+ "goodFor": [
+  "A long session that changes by itself",
+  "Sleep or quiet work",
+  "Sound-design lessons: what one raindrop is made of"
+ ],
+ "limits": [
+  "The birds are invented, not any real species.",
+  "Heavy rain is separate drops only; add the generator's own Noise (Rain on a roof) for a downpour behind it.",
+  "LFOs cannot move these controls yet, built-in presets leave them as they are, and its sends are in its own panel, not in Routing."
+ ],
+ "checked": [
+  "Level beside the app's own parts (the default night is about 4 dB below the loops), the heaviest rain stays below the limiter, birds are nearly all above 1.4 kHz",
+  "On and Off, the reverb send, saving with a preset, the order of the night, Stop and ring, Hard stop",
+  "With everything at full the audio clock kept time in headless Chrome; the sound code alone took up to about 9% of one core in a separate run, before the tin roof's drops were roughly halved"
+ ],
+ "notChecked": [
+  "Nobody has listened to it yet. Listen for: whether drops sound like water and not like blips; whether the tin roof is too much like a xylophone; whether crickets are too shrill on small speakers; whether the low frog is funny.",
+  "The water-drop damping figures are from memory. The rising pitch follows a published bubble model; the cricket rule is Dolbear's law from Wikipedia, which says it is approximate.",
+  "A real phone, and a whole night from beginning to end."
+ ]
+}

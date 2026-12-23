@@ -1,0 +1,31 @@
+{
+ "title": "Touch notes",
+ "line": "Play a full-screen surface of notes that always fit the key and scale, and hear them come round on the tape.",
+ "how": "Press Touch notes beside Play. Touch, slide, or use the letters on the pads; higher up a pad is louder, and brighter on the held tone. Turn the tape on and each note comes back after the time you set, and its pad lights again, dimmer each time round. Keep my last phrase puts what you just played on the cell board, where it goes on by itself with small changes.",
+ "size": "Medium change",
+ "goodFor": [
+  "Playing over the generator without wrong notes",
+  "Building up layers by hand, the Frippertronics way, with no microphone",
+  "Making new cells by playing them",
+  "A tablet on a music stand, or students who do not read music"
+ ],
+ "limits": [
+  "Each pad is a note of the scale, so there are no notes in between and no bends.",
+  "Touching a note when nothing is playing starts the whole generator, because the reverb and the tape live in it.",
+  "A MIDI keyboard plays it too, also with this screen closed, but only after you press MIDI at the foot of the page."
+ ],
+ "checked": [
+  "Every pad is a note of the scale in four keys and scales, and the pads follow a change of key",
+  "A real mouse press, a slide to another pad, and the letter keys play and stop the right notes",
+  "With the tape on at 3 seconds, the note comes back on the tape's output",
+  "A note outside the scale from the app's keyboard input goes to the nearest one inside it",
+  "The last phrase becomes a cell with the same notes and starts playing",
+  "Four of the ten sounds measured (held tone, piano, chime tube, drone voice)",
+  "At 390 px wide every pad is at least 44 px and the whole screen fits; Escape and Stop leave no note hanging"
+ ],
+ "notChecked": [
+  "Several fingers at once on a real touch screen, and the delay between touch and sound on a phone or tablet",
+  "A real MIDI keyboard",
+  "How the held tone sounds to a person"
+ ]
+}

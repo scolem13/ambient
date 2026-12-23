@@ -1,0 +1,24 @@
+{
+ "title": "The class is the generator",
+ "line": "Groups of students become the loops: each sings one note every few beats, led by a big screen.",
+ "how": "Press “👥 The class is the generator” and show it on a projector. Choose the number of groups, the notes and the speed, and hear the notes. Then press Start: each row says when to breathe and when to sing. Touch a row to send a group out or bring it back, and Finish to let them leave one by one.",
+ "size": "Medium change",
+ "goodFor": [
+  "Singing with a whole class, without instruments",
+  "Feeling how loops of different lengths drift apart"
+ ],
+ "limits": [
+  "Movable do, with la as home in minor.",
+  "The help notes are between F3 and A4; everyone sings in their own octave."
+ ],
+ "checked": [
+  "The piano help notes come on each group’s own beats, at its own pitch.",
+  "The screen says “Sing!” while the note is due and only then (more than 2,000 moments).",
+  "Every note belongs to the chosen notes in every key.",
+  "Sending a group out silences its help note, and Finish ends the piece."
+ ],
+ "notChecked": [
+  "With a real class: the speed, and the two beats for each note, are a guess.",
+  "A delay between picture and sound on a projector or Bluetooth speaker."
+ ]
+}

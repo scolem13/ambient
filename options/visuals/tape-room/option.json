@@ -1,0 +1,21 @@
+{
+ "title": "The tape room",
+ "line": "See every loop as a real loop of tape, with each note sounding as it reaches the head, and why the loops never line up.",
+ "how": "Press “Watch the tape room”. Longer loops are drawn longer and all run at one speed. A line of text says how long since they started together and when they next will. Escape closes it.",
+ "size": "Medium change",
+ "goodFor": [
+  "Showing a class how phasing works",
+  "A wall or projector"
+ ],
+ "limits": [
+  "Shares one file, options/visuals/_stage/stage.js, with the other pictures here"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "Frame time: not recorded here",
+  "How it looks on a real phone, tablet or projector"
+ ]
+}

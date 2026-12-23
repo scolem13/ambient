@@ -1,0 +1,31 @@
+{
+ "title": "Stage pads",
+ "line": "Run a performance from eight big pads, each a whole sound, with a pedal for the next one.",
+ "how": "Press Stage pads beside Play. Press a pad and everything glides there over that pad's own time; the bar across it shows how far it has come. A page-turner pedal, the arrow keys or the space bar go to the next one. Hold Wash for a flood of reverb and echo, or Drop to leave only the tails and the tape. Set up gives each pad a preset or the sound as it is now, a name, a glide time and a place in the order.",
+ "size": "Medium change",
+ "goodFor": [
+  "A concert, a service or an installation where you walk through scenes",
+  "Changing scenes with your feet while you play guitar",
+  "Reading the screen from a few steps away"
+ ],
+ "limits": [
+  "Eight pads and one set, kept in this browser.",
+  "To leave, hold the button for a moment, so a stray touch does not end the show.",
+  "It moves whole sounds only. The Program is still the way to change one section on its own clock."
+ ],
+ "checked": [
+  "A mouse press on a pad starts the sound on that scene, and afterwards twelve main settings match the preset",
+  "Page Down, the left arrow and a number key change the scene",
+  "With made-up MIDI messages: one sustain-pedal press goes on by one, a program change picks a pad",
+  "Drop takes the drone and loops to silence, keeps the reverb, and puts everything back; Wash raises the reverb while held, also with Changes on Cued",
+  "A new scene during Drop leaves nothing behind",
+  "A sound stored from the present settings comes back, and the set is kept in the browser",
+  "Fade out, then Stop now; a short press on Hold to leave does not leave",
+  "At 390 px all eight pads and the buttons are on one screen"
+ ],
+ "notChecked": [
+  "A real pedal of either kind, or a real touch screen (holding Wash or Drop with a finger while another presses a pad)",
+  "Whether the screen really stays awake during a long set",
+  "How Wash and Drop sound to a person, and whether they are too much with a loud preset"
+ ]
+}

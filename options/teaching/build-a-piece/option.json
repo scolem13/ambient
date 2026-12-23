@@ -1,0 +1,23 @@
+{
+ "title": "Build a piece",
+ "line": "Go from silence to a finished piece, one decision at a time, and end with a saved preset and a sheet to print.",
+ "how": "Press “🪜 Build a piece”. Each of nine questions has a few answers that you hear at once, and a picture of the piece grows with them. Then set the balance, give it a title, answer three short questions, and save, print or copy.",
+ "size": "Medium change",
+ "goodFor": [
+  "A first composition lesson",
+  "A reflection sheet for a portfolio"
+ ],
+ "limits": [
+  "Nine decisions with fixed choices; for more, open the piece in the full generator at the end.",
+  "The draft stays in this browser tab until it is closed. A saved preset stays in the browser, so on a shared computer others can see it."
+ ],
+ "checked": [
+  "Every choice puts the settings it names into the generator, and no two choices are the same.",
+  "The saved preset, loaded on its own, gives the same settings as the piece.",
+  "The sheet has all decisions, reasons and answers, and a short one prints on one page."
+ ],
+ "notChecked": [
+  "Printing on a real printer; a sheet with very long answers may need two pages.",
+  "Whether each choice sounds good with every other: there are too many combinations to hear."
+ ]
+}

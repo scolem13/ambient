@@ -1,0 +1,30 @@
+{
+ "title": "Compare two versions, and undo",
+ "line": "Switch between two versions of a sound, see exactly what differs, and step back through everything you changed.",
+ "how": "Press Compare. Keep the sound as A, change things, keep it as B, then press A and B to hear each. The list shows every difference; press a value to use it in the other version too. Undo works for every knob, preset and layer, also with Ctrl or ⌘ Z while the sheet is closed. Hide which is which lets you choose by ear alone.",
+ "size": "Medium change",
+ "goodFor": [
+  "Deciding whether a change was an improvement",
+  "Getting back after a preset wiped your settings",
+  "Asking a class which of two versions they prefer, without saying which is which"
+ ],
+ "limits": [
+  "A and B are kept in this browser; the undo steps (up to 80) are lost on reload.",
+  "Chimes and loop notes fall differently each time, so the loudness it reports for A and B is approximate.",
+  "Nothing is recorded while a Program runs.",
+  "The cell board is outside presets in this app, so undo does not cover it."
+ ],
+ "checked": [
+  "A knob, a new layer and a preset each become one named step",
+  "Undo and redo bring back every setting, the layer included, without stopping the sound",
+  "⌘ Z works; going back adds no steps",
+  "A and B switch, and one value can be copied across",
+  "With names hidden it shows 1 and 2 and no differences"
+ ],
+ "notChecked": [
+  "A real phone or tablet (only a 390-pixel window in desktop Chrome)",
+  "How accurate the loudness figure is: it was right about which was louder, but the number differed between runs",
+  "Very long sessions",
+  "Whether the short glide between A and B is quick enough to compare by ear"
+ ]
+}

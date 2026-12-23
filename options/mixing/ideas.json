@@ -1,0 +1,37 @@
+[
+ {
+  "title": "Mix and match by section",
+  "line": "A grid of sections (drone, noise, loops, space) against presets: press a square to take Night's drone with Shoreline's noise, or roll the dice for the rest. The sub-preset menus already do this one section at a time, so it was left out.",
+  "size": "Medium change"
+ },
+ {
+  "title": "The X32's faders move the mixer",
+  "line": "Use the desk's own faders and mute buttons for drone, noise and loops, over USB MIDI. It needs the desk connected to find out what it sends.",
+  "size": "Large change"
+ },
+ {
+  "title": "Each sound to its own desk channel",
+  "line": "Send the drone, noise, loops, chimes and effects out on separate USB channels and mix them on the X32. Your music site already does this for the band; the generator does not yet.",
+  "size": "Large change"
+ },
+ {
+  "title": "Mix snapshots inside one preset",
+  "line": "Store several balances of the same sound (only faders and mutes) and fade between them, like scenes on the desk.",
+  "size": "Small change"
+ },
+ {
+  "title": "Pan and a simple EQ on every channel",
+  "line": "Place each drone, noise and loop left or right and cut its lows or highs, in the mixer. Loops can only be panned by an LFO now.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Find the clash",
+  "line": "Show where two sounds cover the same frequencies, and offer a cut in one of them. Room for the drone already does this for the first noise.",
+  "size": "Medium change"
+ },
+ {
+  "title": "Balance to a target",
+  "line": "Play each sound alone for a few seconds, measure it, and set the faders so all are equally loud, as a starting point.",
+  "size": "Medium change"
+ }
+]

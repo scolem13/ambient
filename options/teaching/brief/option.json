@@ -1,0 +1,24 @@
+{
+ "title": "A brief with limits",
+ "line": "Compose with limits, such as three sounds, one scale and two minutes, while a check list reads your real settings.",
+ "how": "Press “🎯 A brief with limits”. A card opens beside the generator. Choose a brief, let chance choose the limits, or make your own and copy a link for the class. Set up your sounds, start the performance, change things while it plays, and end it softly: the card then shows which limits you kept.",
+ "size": "Medium change",
+ "goodFor": [
+  "A composing task with clear limits",
+  "Setting the same task for a whole class with one link"
+ ],
+ "limits": [
+  "It checks limits, not quality, and says so.",
+  "Drone voices tuned by ratio are not checked against the scale.",
+  "A link works only where this option is installed."
+ ],
+ "checked": [
+  "Each limit passes with settings made to keep it and fails with settings made to break it.",
+  "The four ready briefs and 150 dealt by chance can all be done.",
+  "A whole performance: length, changes and loudness are measured, and a limit broken in the middle is not forgotten.",
+  "A link brings the same brief, and nonsense in a link is ignored."
+ ],
+ "notChecked": [
+  "How easy it is to perform on a real phone, where the card folds to one line."
+ ]
+}

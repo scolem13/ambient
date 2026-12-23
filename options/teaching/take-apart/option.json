@@ -1,0 +1,24 @@
+{
+ "title": "Take it apart",
+ "line": "Hear a piece one part at a time, then guess which part was added, taken away or changed.",
+ "how": "Press “🔍 Take it apart”. In Listen, turn the five parts on and off, or let it build the piece up for you. In Guess, hear a first and a second version and choose the part that is different; after the answer a picture shows how loud every part was in both.",
+ "size": "Medium change",
+ "goodFor": [
+  "Listening for texture and timbre",
+  "A warm-up with the whole class, or alone with headphones"
+ ],
+ "limits": [
+  "It uses three pieces made for it, not the piece you have open: only these are balanced so that every part can be heard.",
+  "Results stay until the page is closed; there is a button to copy them."
+ ],
+ "checked": [
+  "3,600 questions: the answer is always the one real difference, and every answer is equally likely.",
+  "In all three pieces each part is about as loud as the others together, or louder, in some pitch range, so no part is covered.",
+  "A right answer is marked right, a wrong one wrong with the right part named.",
+  "Closing puts your own sound back."
+ ],
+ "notChecked": [
+  "Whether students find each question fair in a noisy room or on small speakers. The room and the melody are probably the hardest.",
+  "In “What is different?”, the size of each change was chosen by judgment and not measured."
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "title": "Soap film",
+ "line": "See the drone as colours on a film of soap that beat and swim, with each note a drop.",
+ "how": "Press “Watch the soap film”. Drone voices that are close in pitch beat in the picture as they do in the sound. Escape closes it.",
+ "size": "Medium change",
+ "goodFor": [
+  "A wall or a tablet on a stand"
+ ],
+ "limits": [
+  "Needs WebGL",
+  "Shares one file, options/visuals/_stage/stage.js, with the other pictures here"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "Frame time: not recorded here",
+  "How it looks on a real phone, tablet or projector"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "title": "Score",
+ "line": "Watch the sound written on staves as it plays, and change notes before they arrive.",
+ "how": "The red line is now: left of it is what has played, right of it is what is coming. Drag a hollow note up or down, or use the arrow keys, and that loop plays the new note from then on. The drone runs through as long lines you can drag too. If a program is running, its next preset is marked in red ahead of time.",
+ "size": "Medium change",
+ "goodFor": [
+  "Seeing how loops of unequal length drift against each other",
+  "Composing a loop's notes by hand",
+  "Playing along: you can see what is about to come"
+ ],
+ "limits": [
+  "Bells, bars and chime tubes sound one or two octaves lower than written, as in the panel's own notation.",
+  "A new page starts each time you press Play; nothing is kept or printed.",
+  "Wind chimes and noise are shown as a level, not as notes. The cell board is not shown.",
+  "The loop numbers overlap when many notes come close together; 30 seconds is clearer.",
+  "Drone notes tuned by ratio or cents are drawn at the nearest written note; dragging one returns it to keyboard tuning.",
+  "The screen opens by itself each time; it does not yet remember whether you last used the panel.",
+  "Shares one file, options/displays/_front/front.js, with the other front screens here."
+ ],
+ "checked": [
+  "Notes shown seven seconds ahead came at the same time and pitch, and no others came",
+  "A note dragged with the mouse is the one then played, is stored in the panel's settings, and survives saving and loading",
+  "A drone note moved by the arrow keys glides to its new pitch",
+  "Parts come and go with the panel's faders",
+  "The program's next preset comes when the mark said (within 0.6 s)"
+ ],
+ "notChecked": [
+  "How it feels and sounds to a person",
+  "A real phone or tablet, and touch (only a 390 px wide window was looked at)",
+  "Safari and Firefox",
+  "Whether notes are predicted correctly while Wear is dropping some of them (it will show notes that are then skipped)"
+ ]
+}

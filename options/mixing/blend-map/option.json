@@ -1,0 +1,29 @@
+{
+ "title": "Blend map",
+ "line": "Put presets on a map and drag a marker between them to hear a mix of the nearer ones.",
+ "how": "Press Blend map and drag the marker, or press a preset to go to it. Levels, reverb, EQ and movement blend smoothly; instrument, loops and drone notes come from the nearest preset and cross-fade when you pass the half-way line. Move the presets to new places, add your own, let the marker wander by itself, and save a spot you like in Mine.",
+ "size": "Medium change",
+ "goodFor": [
+  "Finding a sound between two you like",
+  "Playing a slow piece with one finger",
+  "A sound that keeps changing: Wander"
+ ],
+ "limits": [
+  "Loops restart when another preset becomes the nearest.",
+  "The key stays as it is unless you choose the presets' own keys.",
+  "Eight presets at most."
+ ],
+ "checked": [
+  "Dragging onto Night gives every number of Night, its loops and instrument, and leaves the key alone",
+  "In between, the drone level is the mix the map shows",
+  "Wander moves the marker and the sound",
+  "Back to before the map restores the drone level; a blend saves in Mine",
+  "One move of the marker takes about 2 to 3 ms of work in this computer's Chrome"
+ ],
+ "notChecked": [
+  "A real phone or tablet (only a 390-pixel window in desktop Chrome)",
+  "How the blends sound to a person, and whether the loop changes are distracting",
+  "Wander left running for a long time",
+  "Blending presets of yours that have added layers"
+ ]
+}

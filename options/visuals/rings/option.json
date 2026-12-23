@@ -1,0 +1,21 @@
+{
+ "title": "Growth rings",
+ "line": "Watch the whole session become one ink drawing, with spokes and spirals you can save as a picture.",
+ "how": "Press “Watch the rings grow”. Choose which loop makes one turn: its notes make straight spokes and all the others curl away. Escape closes it.",
+ "size": "Medium change",
+ "goodFor": [
+  "Keeping a picture of a session",
+  "Explaining loop lengths"
+ ],
+ "limits": [
+  "Shares one file, options/visuals/_stage/stage.js, with the other pictures here"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "Frame time: not recorded here",
+  "How it looks on a real phone, tablet or projector"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "title": "Slow players: glass, choir, strings",
+ "line": "Add up to six players who each hold a long note, breathe, and choose the next one to fit with the others: rubbed glass, a wordless choir or bowed strings.",
+ "how": "Press Play and choose a start: Two glasses, Quiet choir, Bowed strings, Low and slow, or One of each. Set how many players, how long their notes are and how long they breathe. “Choir sings” goes from oo through oh to ah. Each line in the picture is one player: higher is higher, thicker is louder.",
+ "size": "Medium change",
+ "goodFor": [
+  "A human-sounding layer over the loops",
+  "Playing along with",
+  "Showing how independent parts make harmony"
+ ],
+ "limits": [
+  "Players choose notes by rule (near the last one, few semitone clashes); they do not follow a tune.",
+  "Strings have no separate bow strokes: each note is one long swell.",
+  "LFOs cannot move these controls yet, built-in presets leave them as they are, and its sends are in its own panel, not in Routing."
+ ],
+ "checked": [
+  "Tuning offline, 65 to 1046 Hz: glass and strings within about 10 cents (most within 3), choir within about 20 (its singers are spread and have vibrato)",
+  "Levels and peaks of all three in the app, notes always in the key, no semitone clash in 400 choices",
+  "Six choir players keep time; the sound code for one note took about 0.3 to 1% of one core",
+  "On and Off, Stop and ring, Hard stop"
+ ],
+ "notChecked": [
+  "Nobody has listened to it yet. Listen for: whether the choir sounds like people or like an organ; whether a string note starts with a scrape or a squeak; whether the glass wobble is too regular; whether six players are muddy.",
+  "The vowel figures are from memory.",
+  "A real phone, and more than a few minutes of playing."
+ ]
+}

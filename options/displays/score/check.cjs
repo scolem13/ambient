@@ -1,0 +1,24 @@
+module.exports = async ({ b, E, ck, sleep, shot }) => {
+  const until = (js, ms = 12000) => E(`const S = FrontNow.score, t = Date.now(); while (Date.now() - t < ${ms}) { if (${js}) return true; await new Promise(r => setTimeout(r, 50)); } return false`);
+  const M = (type, x, y) => b.send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons: type === "mouseReleased" ? 0 : 1, clickCount: 1 });
+  ck("a staff for the loops and the drone, a band for the noise", await until(`[...document.querySelectorAll(".sc-p")].map(p => p.getAttribute("aria-label")).join() === "Tape loops,Drone,Noise"`));
+  await E(`w.c.pace.set(4); w.c.density.set(1.6)`); await sleep(700); await until(`S.ahead(20).length > 8`);
+  // told in advance, then heard: same time, same pitch
+  const tell = await E(`return { now: w.run().ctx.currentTime, a: FrontNow.score.ahead(7) }`); await until(`w.run().ctx.currentTime > ${tell.now} + 7.3`);
+  const seen = await E(`return FrontNow.score.past()`), miss = tell.a.filter(e => !seen.some(p => p.i === e.i && p.m === e.m && Math.abs(p.t - e.t) < .001)); ck("notes shown ahead are the ones that come", tell.a.length > 5 && !miss.length, { shown: tell.a.length, missed: miss.length });
+  ck("and none came that were not shown", !seen.filter(p => p.t > tell.now + .3 && p.t < tell.now + 7 && !tell.a.some(e => e.i === p.i && e.m === p.m && Math.abs(p.t - e.t) < .001)).length);
+  // drag a coming note with the mouse
+  await E(`w.c.pace.set(1.5); w.c.density.set(.7)`); await sleep(700); await until(`S.ahead(30).length > 5 && S.hits("loops").some(h => h.e.t > w.run().ctx.currentTime + 8)`);
+  const h = await E(`const S = FrontNow.score, now = w.run().ctx.currentTime, r = S.cv("loops").getBoundingClientRect(), H = S.hits("loops").filter(h => h.e.t > now + 8 && h.x < r.width - 30 && !S.hits("loops").some(q => q !== h && Math.hypot(q.x - h.x, q.y - h.y) < 23))[0]; return { x: r.left + H.x, y: r.top + H.y, e: H.e, w: r.width }`);
+  await M("mousePressed", h.x, h.y); await M("mouseMoved", h.x, h.y - 6); await M("mouseMoved", h.x, h.y - 14); await M("mouseReleased", h.x, h.y - 14);
+  const after = await E(`return { e: FrontNow.score.ahead(60).filter(x => x.i === ${h.e.i} && Math.abs(x.t - ${h.e.t}) < .01)[0], set: w.settings()["loop:${h.e.i + 1}:set"], ord: w.P.loopOrd[${h.e.i}], sel: FrontNow.score.sel(), pcs: w.scalePcs(), root: w.loopRoot() }`);
+  ck("dragging a coming note moves it up the scale, at the same moment", after.sel && after.sel.i === h.e.i && after.e.m > h.e.m && after.pcs.includes((after.e.m - after.root + 48) % 12) && Math.abs(after.e.t - h.e.t) < .01, [h.e, after.e]); ck("and it is the panel's own setting", after.set.split(" ").length >= 1 && after.ord === "written", after.set);
+  if (process.env.EXTRA) await shot("chosen.png"); ck("the moved note is what sounds", await until(`S.past().some(p => p.i === ${h.e.i} && p.m === ${after.e.m} && Math.abs(p.t - ${after.e.t}) < .02)`, 30000));
+  await E(`const a = w.settings(); w.loadSettings(a)`); ck("saved and loaded, the loop keeps its tune", await E(`return w.settings()["loop:${h.e.i + 1}:set"]`) === after.set);
+  // drone by keyboard
+  const d = await E(`const cv = FrontNow.score.cv("drone"), k = x => cv.dispatchEvent(new KeyboardEvent("keydown", { key: x, bubbles: true })); k("ArrowRight"); const v = FrontNow.score.sel().v, a = v.st; k("ArrowUp"); return { a, b: v.st, mine: w.P.voices.includes(v) }`); ck("arrow keys move a drone note by a step of the scale", d.mine && d.b === d.a + 2, d); ck("and its pitch glides there", await until(`w.run().drone().some(x => x.v.st === ${d.b} && Math.abs(x.os[0].o.frequency.value / x.hz - 1) < .001)`));
+  // the panel's changes, the program
+  await E(`w.c.chimes.set(.6); w.c.noise.set(0); w.c.cell.set(.8)`); ck("parts come and go with the panel's faders", await until(`[...document.querySelectorAll(".sc-p")].map(p => p.getAttribute("aria-label")).join() === "Tape loops,Cell,Drone,Wind chimes"`)); ck("the cell's notes are written down", await until(`w.run().cell.last && w.run().cell.last.v.items.length > 0`));
+  await E(`w.program.set({ lanes: [{ scope: "all", end: "loop", steps: [{ p: "f:Shoreline", trans: 1, hold: 6 }, { p: "f:Night", trans: 2, hold: 60 }] }] }); w.program.run()`); const c = await E(`return { c: FrontNow.score.changes()[0], now: w.run().ctx.currentTime }`); ck("the program's next preset is marked in advance", c.c && c.c.name === "Night", c.c); ck("and comes then", await until(`w.program.state()[0].step === 1`) && Math.abs(await E(`return w.run().ctx.currentTime`) - c.c.t) < .6); await E(`w.program.stop()`);
+  await E(`FrontNow.close()`); ck("the panel is one click away and nothing is left listening", await E(`return FrontNow.taps() === 0 && !!w.host.offsetParent`)); await E(`document.querySelector(".fr-back").click(); FrontNow.play.click()`); ck("Stop", await until(`!w.running && /Stopped/.test(document.querySelector(".sc-said").textContent)`));
+};

@@ -1,0 +1,20 @@
+module.exports = async ({ b, E, ck, sleep, shot }) => {
+  await E(`w.compare.sheet.open(); return 1`); await sleep(900);
+  const until = (c, ms = 12000) => E(`const t = performance.now(); while (!(${c})) { if (performance.now() - t > ${ms}) return false; await new Promise(r => setTimeout(r, 60)); } return true`), H = () => E(`return w.compare.history()`);
+  ck("the start is the first step", (await H())[0].t === "The start", await H());
+  await E(`w.compare.keep("A"); return 1`);
+  await E(`w.c.verb.set(.72); return 1`); ck("a knob becomes a step", await until(`w.compare.history().length === 2`)); const h1 = (await H())[1]; ck("named in words", h1.t === "Reverb" && h1.s === "50% → 72%", h1);
+  await E(`w.layers.add("noise"); return 1`); ck("a new layer is one step", await until(`w.compare.history().length === 3`)); const h2 = (await H())[2]; ck("called a layer", /Noise layer 2/.test(h2.t), h2);
+  const full = await E(`return w.compare.now()`);
+  await E(`w.preset(w.presetList[4]); return 1`); ck("a preset is one step", await until(`w.compare.history().length === 4`)); const h3 = (await H())[3]; ck("with its name", h3.t === "Night", h3); await E(`w.compare.keep("B"); return 1`);
+  const night = await E(`return w.compare.now()`), D = (a, b2) => E(`return w.compare.diff(${JSON.stringify(a)}, ${JSON.stringify(b2)}).map(d => d.label + ": " + d.a + " / " + d.b)`);
+  await E(`w.compare.undo(); return 1`); await until(`!w.morphing() && w.c.drone.value < .1`); await sleep(500); const back = await E(`return w.compare.now()`); ck("undo brings everything back, the layer too", !(await D(full, back)).length, await D(full, back));
+  ck("the music did not stop", await E(`return w.isPlaying()`));
+  await E(`w.compare.redo(); return 1`); await until(`!w.morphing() && w.c.drone.value > .6`); await sleep(500); const fwd = await E(`return w.compare.now()`); ck("redo goes forward again", !(await D(night, fwd)).length, await D(night, fwd));
+  await b.send("Input.dispatchKeyEvent", { type: "keyDown", key: "z", code: "KeyZ", modifiers: 4, windowsVirtualKeyCode: 90 }); ck("Cmd Z works", await until(`w.compare.at() === 2`, 3000)); await until(`!w.morphing()`); await sleep(800); ck("going back adds no steps", (await H()).length === 4, (await H()).length);
+  await E(`document.querySelector(".cp-A .cp-big").click(); return 1`); await until(`!w.morphing()`); const a = await E(`return [w.c.verb.value, w.layers.list("noise").length]`); ck("A is the first sound", Math.abs(a[0] - .5) < .001 && a[1] === 1, a); await sleep(14000);
+  await E(`document.querySelector(".cp-B .cp-big").click(); return 1`); await until(`!w.morphing()`); ck("B is Night", await E(`return w.P.key === "4" && w.P.loops === 6`)); await sleep(14000); const lv = await E(`return w.compare.louder()`); ck("it says which is louder", lv != null && /louder|equally/.test(await E(`return document.querySelector(".cp-lv").textContent`)), [lv, await E(`return document.querySelector(".cp-lv").textContent`)]);
+  const t = await E(`const r = [...document.querySelectorAll(".cp-dr")].find(x => /^Reverb$/.test(x.firstChild.textContent)); r.querySelector(".cp-B").click(); return [w.compare.AB.A.v.verb, w.compare.AB.B.v.verb]`); ck("one value copied from B to A", t[0] === .7 && t[1] === .7, t);
+  await E(`w.compare.AB.A.v.verb = .5; w.compare.hear("B"); return 1`); await sleep(600); await shot("shot.png");
+  const bl = await E(`const q = [...document.querySelectorAll(".mk button")].find(x => /Hide which/.test(x.textContent)); q.click(); const o = [...document.querySelectorAll(".cp-big b")].map(x => x.textContent).join() + document.querySelector(".cp-d").hidden; q.click(); return o`); ck("hidden: 1 and 2, no differences shown", bl === "1,2true", bl);
+};

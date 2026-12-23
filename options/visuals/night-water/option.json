@@ -1,0 +1,20 @@
+{
+ "title": "Night water",
+ "line": "A very dark lake at night, where a window lights for each note.",
+ "how": "Press “Watch the night water”. Choose Dim, Dimmer or Darkest. Noise moves the water and the drone is the last light behind the hills. Escape closes it.",
+ "size": "Medium change",
+ "goodFor": [
+  "A bedroom"
+ ],
+ "limits": [
+  "Shares one file, options/visuals/_stage/stage.js, with the other pictures here"
+ ],
+ "checked": [
+  "Opens with no page errors"
+ ],
+ "notChecked": [
+  "The final run of its own check was not finished",
+  "Frame time: not recorded here",
+  "How it looks on a real phone, tablet or projector"
+ ]
+}

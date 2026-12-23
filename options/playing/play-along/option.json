@@ -1,0 +1,30 @@
+{
+ "title": "Play along",
+ "line": "See on your guitar neck or keyboard which notes fit right now, and let the generator's key follow what you play.",
+ "how": "Press Play along beside Play: the neck shows the home note, the notes in the drone, the other notes that fit, and the ones that pull against the drone. Press Listen to me and play single notes or chords. When you have moved to another key, it tells you and offers to go there, or goes by itself if you choose Follow me. Into the tape too also sends you round the tape delay.",
+ "size": "Medium change",
+ "goodFor": [
+  "Improvising over a drone without working out the scale first",
+  "Starting from whatever you feel like playing, and having the drone come to you",
+  "Teaching modes: the same seven notes with a different home note"
+ ],
+ "limits": [
+  "It needs about four seconds of playing before it has an opinion, and it can confuse keys that share their notes until you lean on the home note.",
+  "If your speakers are loud near a microphone it hears the generator as well: use headphones or a guitar plugged into an interface.",
+  "The big note name is for single notes. Chords still count towards the key.",
+  "It adds the keys D♭, F♯ and B to the Key menu. The sentence in List view does not know those three and says C."
+ ],
+ "checked": [
+  "All with made-up plucked notes: a single note is named within 8 cents",
+  "Tunes in E Dorian, A minor pentatonic and F♯ natural minor and a D major chord progression are each named rightly; a tune in the present key gives no suggestion",
+  "Move to… takes the key, the scale and the drone's real pitch there; Follow me went from F♯ minor to C major in about 6 seconds",
+  "Into the tape too connects the input to the tape delay",
+  "The microphone is asked for only on the press, and let go on Stop and on Close"
+ ],
+ "notChecked": [
+  "A real guitar, a voice, or a room with the speakers on",
+  "Choosing one channel of an interface with many (the list is there, but no such device was connected)",
+  "Accuracy on real playing: the weights were set by me and tried only on the five made-up examples",
+  "The C G D A E G tuning is from memory"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Harmony that moves",
+ "line": "Let the drone change chord by itself, slowly, with each voice going to a near note and the loops following.",
+ "how": "Press Play: the first change comes within about 12 seconds, then one every 30 seconds or so. Set how often, how long each change takes and how rich the chords are. Choose whether it stays in the key, borrows from major and minor, or wanders by thirds. “Next chord now”, “Stay on this one” and “Go home” let you play it by hand.",
+ "size": "Medium change",
+ "goodFor": [
+  "Harmony over an hour instead of one chord",
+  "Teaching voice leading: every voice is a line you can watch",
+  "Improvising over slow changes"
+ ],
+ "limits": [
+  "When it opens it raises the drone to 15% if it is nearly silent, as it is in the first preset.",
+  "It moves the drone's first layer only. Cells stay in the key, so they can clash when chords are borrowed or wander.",
+  "A voice tuned by ratio goes back to keyboard tuning when it moves.",
+  "Save while it is on and the saved preset has the chord of that moment.",
+  "A loop you gave notes of its own keeps them."
+ ],
+ "checked": [
+  "Eight changes in a row: every chord complete, voices moved less than a semitone on average and 3 at most",
+  "In the sound itself: the weakest chord note was far above anything that does not belong",
+  "No clicks while it changes, no loop note a semitone above a chord note",
+  "Off and Stop put back the drone and the loops; a new preset becomes the new home; it moves on its own"
+ ],
+ "notChecked": [
+  "Nobody has listened to it yet. Listen for: whether the chords feel led or just random; whether low notes get muddy; whether the 7-second fade feels like a change of light or a bump; Slide against Fade.",
+  "An hour of it, a real phone, and use together with the Program."
+ ]
+}
