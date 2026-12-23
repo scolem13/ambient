@@ -115,6 +115,7 @@
   function mkVoices(a) { return a.map(function (x) { var v = { st: x[0], ct: x[1], lvl: x[2] }; if (x[3]) v.r = x[3]; if (x[4]) v.h = x[4]; return v; }); }
   function sameVoices(vs, a) { return vs.length === a.length && vs.every(function (v, i) { return v.st === a[i][0] && !v.r && !v.h && v.ct === a[i][1] && Math.abs(v.lvl - a[i][2]) < .001; }); }
   var AMB_PRESETS = [
+    { name: "Gentle storm", saved: true },   // the default: its settings are in ambient-default.js (AMB_DEFAULT.v)
     { name: "Airport (tape loops)", set: { dtype: "saw", chimes: 0, inst: "piano", mode: "major", key: "5", loops: 7, spread: 1, drone: 0.041, noise: 0.1, verb: .5, decay: 6, echo: .25, density: .9 }, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },
     { name: "Drone and fifths", set: { dtype: "pad", chimes: 0, inst: "bell", mode: "lydian", key: "2", loops: 3, spread: .6, drone: 0.29, noise: 0.118, verb: .6, decay: 8, echo: .1, density: .5 }, color: "brown", eq: [4, 6, 3, 0, -3, -6, -9, -12, -15, -18] },
     { name: "Rain room", set: { dtype: "saw", chimes: 0, inst: "rhodes", mode: "dorian", key: "9", loops: 5, spread: .8, drone: 0.082, noise: 1, verb: .45, decay: 4, echo: .35, density: .7 }, color: "pink", eq: [-18, -12, -6, -2, 0, 2, 4, 5, 3, -2] },
@@ -537,6 +538,7 @@
     w.view = K.viewer(w.body, { ms: 20, overlay: curveOverlay(w) });
     w.preset = function (p) {
       if (p.zero) { w.loadSettings(w.zeroSettings()); w.zeroed = true; return; }
+      if (p.saved) { if (window.AMB_DEFAULT && w.loadSettings) w.loadSettings(AMB_DEFAULT.v); return; }
       if (w.layers) w.layers.clear(); if (w.c.energy) w.c.energy.set(0);
       ["pace", "fb", "drive", "bright", "cymbals", "shim", "f2", "wtPos", "wtMove", "wtHarm", "wtCut"].forEach(function (k) { if (!(k in p.set) && w.c[k]) w.c[k].set({ wtPos: 1.5, wtMove: 1, wtHarm: 48, wtCut: 3, shim: 0, f2: "off", pace: 1, fb: .4, drive: 0, bright: 18000, cymbals: 0 }[k]); });
       SDK.forEach(function (k) { w.c[k].set(1); }); w.c.loopsLvl.set(1); w.c.room.set(.5); if (w.c.cell) w.c.cell.set(0); if (w.renew) w.renew();
@@ -892,6 +894,7 @@
     w.startSettings = w.settings ? w.settings() : {};
     var parts = { presets: AMB_PRESETS, row: pr, boxes: { nstrip: w.layers && w.layers.boxes.nstrip, npane: w.layers && w.layers.boxes.npane, dstrip: w.layers && w.layers.boxes.dstrip, dpane: w.layers && w.layers.boxes.dpane, loops: lt, drone: dn, wave: wvB, tape: techB.tape, wear: techB.wear, jump: techB.jump, cell: window.AmbientCell ? cellBox : null, route: window.AmbientRoute ? routeBox : null, voice: dv, lfo: lf, noise: nb, rings: ring, cue: cueBox, stop: stopBox } };
     [window.AmbientWave, window.AmbientProgram, window.AmbientNotes, window.AmbientScore, window.AmbientCell, window.AmbientClips, window.AmbientTech, window.AmbientRoute, window.AmbientPanel].forEach(function (x) { if (x) x.attach(w, parts); });   // each optional
+    if (window.AMB_DEFAULT && w.loadSettings && !/[?&]plain\b/.test(location.search)) setTimeout(function () { try { w.loadSettings(AMB_DEFAULT.v); } catch (e) { console.warn("default preset", e); } }, 0);   // open on Gentle storm (?plain: the controls' own values)
     return w;
   }
 

@@ -7,7 +7,7 @@ const { spawn } = require("child_process"), path = require("path"), { launch } =
   const E = s => b.eval(`(async () => { const w = SynthKit.widgets.find(w => w.kind === "ambient"), L = w.layers, nap = ms => new Promise(r => setTimeout(r, ms));
     const hear = async (n, ms) => { const a = w.run().ctx.createAnalyser(); a.fftSize = 8192; n.connect(a); const d = new Float32Array(8192); let p = 0, k = 0, lo = 0, pk = 0; await nap(400); for (; k < ms / 100; k++) { await nap(100); a.getFloatTimeDomainData(d); let q = 0; for (const x of d) { q += x * x / 8192; pk = Math.max(pk, Math.abs(x)); } p += q; if (q < 1e-7) lo++; } n.disconnect(a); return { db: +(10 * Math.log10(p / k + 1e-12)).toFixed(1), silent: lo, pk: +pk.toFixed(2) }; }; ${s} })()`);
   try {
-    await b.goto(`http://127.0.0.1:${PORT}/`); await b.sleep(500);
+    await b.goto(`http://127.0.0.1:${PORT}/?plain`); await b.sleep(500);
     const ks = await E(`return AmbientNature.LIST.map(x => x.k)`);
     const m = await E(`return [w.c.color, ...[2].map(n => (L.add("noise"), w.c["n2color"]))].map(c => [...c.el.querySelectorAll("option")].map(o => o.value))`);
     ck("every Noise menu lists the recordings", m.every(o => ks.every(k => o.includes(k))), m.map(o => o.length));

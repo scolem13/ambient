@@ -40,7 +40,7 @@
       if (!Object.keys(v).some(function (k) { return /^voice:/.test(k); })) (w.names.VOICINGS[o.dtype] || w.names.VOICINGS.saw).forEach(function (x, j) { ["st", "ct", "lvl"].forEach(function (f, i) { o["voice:" + (j + 1) + ":" + f] = x[i]; }); });
       if (!("lfoAmt" in v) && !Object.keys(v).some(function (k) { return /^lfo:/.test(k); })) Object.keys(base).forEach(function (k) { if (/^lfo:/.test(k)) o[k] = base[k]; });
       return o; };
-    w.factorySettings = function (p) { if (p.zero) { var zs = w.fullSettings(w.zeroSettings()); delete zs["cell:notes"]; return zs; } var v = { lv: 2 }; Object.keys(p.set).forEach(function (k) { v[k] = p.set[k]; }); if (p.color) v.color = p.color; v.swell = p.swell != null ? p.swell : .3; if (p.eq) p.eq.forEach(function (x, i) { v["eq:" + i] = x; });
+    w.factorySettings = function (p) { if (p.saved && window.AMB_DEFAULT) { var ds = w.fullSettings(AMB_DEFAULT.v); return ds; } if (p.zero) { var zs = w.fullSettings(w.zeroSettings()); delete zs["cell:notes"]; return zs; } var v = { lv: 2 }; Object.keys(p.set).forEach(function (k) { v[k] = p.set[k]; }); if (p.color) v.color = p.color; v.swell = p.swell != null ? p.swell : .3; if (p.eq) p.eq.forEach(function (x, i) { v["eq:" + i] = x; });
       if (p.voices) p.voices.forEach(function (x, j) { ["st", "ct", "lvl"].forEach(function (f, i) { v["voice:" + (j + 1) + ":" + f] = x[i]; }); });
       ["density", "pace", "noise", "echo", "fb", "drive", "bright", "chimes", "cymbals", "drone", "verb"].forEach(function (k) { v["en:" + k + ":from"] = k in v ? v[k] : base[k]; }); var fs = w.fullSettings(v); delete fs["cell:notes"]; return fs; };
     function quiet(fn) { w.inMorph = true; try { fn(); } finally { w.inMorph = false; } }

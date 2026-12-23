@@ -20,7 +20,7 @@ const W = `SynthKit.widgets.find(w => w.kind === "ambient")`, RMS = `(w => { con
       let m = 0; for (let k = 0; k < 50 && m < .004; k++) { await b.sleep(200); m = Math.max(m, await b.eval(RMS)); }
       check("offline: " + inst + " loops sound", m >= .004, m.toFixed(4)); await b.eval(`${W}.hardStop ? ${W}.hardStop() : ${W}.stop()`); await b.sleep(400);
     }
-    await b.eval(`(w => { w.preset(w.presetList[0]); w.start(); w.recordTake(); })(${W})`); await b.sleep(3500); await b.eval(`${W}.take.finish()`); await b.sleep(500);
+    await b.eval(`(w => { w.preset(w.presetList[1]); w.start(); w.recordTake(); })(${W})`); await b.sleep(3500); await b.eval(`${W}.take.finish()`); await b.sleep(500);
     check("a take saves as a WAV with sound in it", await b.eval(`(async () => { let got; const o = URL.createObjectURL; URL.createObjectURL = x => { if (x.type === "audio/wav") got = x; return o(x); };
       [...document.querySelectorAll(".amb-take button")].find(x => /WAV/.test(x.textContent)).click(); URL.createObjectURL = o; const c = new OfflineAudioContext(1, 1, 44100), a = await c.decodeAudioData(await got.arrayBuffer()), d = a.getChannelData(0); return a.duration > 2 && d.some(x => Math.abs(x) > .01); })()`));
     await b.eval(`${W}.stop()`);
