@@ -73,6 +73,7 @@
 <script src="/apps/shared/strobe-view.js"></script>
 <script src="/apps/shared/lessons/diagrams.js"></script>
 <script src="/apps/shared/noise.js"></script>
+<script>/* big audio buffers: nothing here needs low latency, and phones drop out with small ones. Phones: reverb tails up to 3 s (the reverb is the heaviest part). */ window.SK_LATENCY = "playback"; if (/Android|iPhone|iPad/.test(navigator.userAgent) || matchMedia("(pointer:coarse)").matches) window.SK_IR_MAX = 3;</script>
 <script src="/apps/shared/lessons/synth-kit.js"></script>
 <script src="/apps/shared/lessons/ambient-mod.js"></script>
 <script src="/apps/shared/lessons/ambient-ask.js"></script>

@@ -54,7 +54,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function ac() {
     if (!ctx) {
-      ctx = new (global.AudioContext || global.webkitAudioContext)();
+      var AC = global.AudioContext || global.webkitAudioContext; try { ctx = global.SK_LATENCY ? new AC({ latencyHint: global.SK_LATENCY }) : new AC(); } catch (e) { ctx = new AC(); }   // SK_LATENCY: "playback" for big buffers (the Ambient Generator: no dropouts on phones)
       masterIn = ctx.createGain(); masterIn.gain.value = vol;
       var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
       masterIn.connect(lim); lim.connect(ctx.destination);
@@ -1099,7 +1099,7 @@
   function eqSet(f, k, P) { if (k === "hp") { f.frequency.value = P.hpF; f.Q.value = .7071; } else if (k === "lp") { f.frequency.value = P.lpF; f.Q.value = .7071; } else { f.frequency.value = P[k + "F"]; f.gain.value = P[k + "G"]; if (P[k + "Q"]) f.Q.value = P[k + "Q"]; } }
   // the room's impulse response (seeded, so a bounce of the same settings is the same every time)
   function reverbIR(c, P, seed) {
-    var rnd = FXV.prng(seed || 1), sr = c.sampleRate, len = Math.ceil(sr * Math.min(10, P.decay * 1.2 + .05)), b = c.createBuffer(2, len, sr), k = 6.91 / P.decay;
+    var rnd = FXV.prng(seed || 1), sr = c.sampleRate, len = Math.ceil(sr * Math.min(global.SK_IR_MAX || 10, P.decay * 1.2 + .05)), b = c.createBuffer(2, len, sr), k = 6.91 / P.decay;
     // a spring: the wave runs to the end of the coil and back again and again (Room size sets the trip time). The coil
     // carries low frequencies faster than high ones, so each trip arrives as a falling chirp: the "drip" and the "boing".
     if (P.type === "spring") for (var sc = 0; sc < 2; sc++) {
