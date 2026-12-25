@@ -51,7 +51,7 @@
     w.loadSettings = function (v) {
       v = AP.upgrade(v, w.P); w.cancelCue(); var was = w.P.cue, hasR = Object.keys(v).some(function (k) { return /^lfo:/.test(k); }), n = 0; w.P.cue = "now"; w.c.energy.set(0);
       function ctls() { Object.keys(v).forEach(function (k) { if (k !== "energy" && ok(k, v[k])) { var c = w.c[k], x = v[k]; if (fin(x) && c.input && c.input.type === "range" && !/^(bright|taTone|wtHarm|wtCut|shimT|dvA|dvR|dvCut|stopT|l\dr|d\d(harm|cut))$/.test(k)) x = Math.max(+c.input.min, Math.min(+c.input.max, x)); c.set(x); n++; } }); }
-      if (fin(v.drone)) [["wtPos", 1.5], ["wtMove", 1], ["wtHarm", 48], ["wtCut", 1]].forEach(function (d) { if (!fin(v[d[0]])) w.c[d[0]].set(d[1]); });   // files from before the wave controls
+      if (fin(v.drone)) [["wtPos", 1.5], ["wtMove", 1], ["wtAge", 2], ["sbEvery", 0], ["wtHarm", 48], ["wtCut", 1]].forEach(function (d) { if (!fin(v[d[0]]) && w.c[d[0]]) w.c[d[0]].set(d[1]); });   // files from before the wave controls
       if (fin(v.drone)) { w.sendKeys.concat("loopsLvl").forEach(function (k) { if (!fin(v[k])) w.c[k].set(1); }); if (w.c.cell && !fin(v.cell)) w.c.cell.set(0); }
       if (window.AmbientTech) [[AmbientTech.DEF, fin(v.drone)], [AmbientTech.CELL, fin(v.cell) || fin(v.drone)]].forEach(function (d) { if (d[1]) Object.keys(d[0]).forEach(function (k) { if (w.c[k] && !(k in v)) w.c[k].set(d[0][k]); }); });   // files from before the techniques
       if (w.setCell && typeof v["cell:notes"] === "string") w.setCell(AmbientCell.parse(v["cell:notes"]));
@@ -109,7 +109,7 @@
     function nz(i) { return w.names.NOISE.filter(function (p) { return p.name === NZ[i]; })[0]; }
     var W = {
       loops: one(["One loop", "Two loops", "Three loops", "Four loops", "Five loops", "Six loops", "Seven loops", "Eight loops", "Nine loops"], "loops", [1, 2, 3, 4, 5, 6, 7, 8, 9]),
-      snd: pick(["piano", "electric piano", "flute", "synth bell", "chime tubes", "wooden bars", "metal bars", "Japanese temple bells", "Korean temple bells", "church bells"], "inst", ["piano", "rhodes", "flute", "bell", "chime", "wbar", "mbar", "jbell", "kbell", "cbell"]),
+      snd: pick(["piano", "electric piano", "flute", "synth bell", "chime tubes", "wooden bars", "metal bars", "Japanese temple bells", "singing bowls", "my own bell", "Korean temple bells", "church bells"], "inst", ["piano", "rhodes", "flute", "bell", "chime", "wbar", "mbar", "jbell", "sbowl", "mybell", "kbell", "cbell"]),
       key: pick(w.names.KEYS.map(function (k) { return k[1]; }), "key", w.names.KEYS.map(function (k) { return k[0]; })),
       mode: pick(["major", "Lydian", "major pentatonic", "Dorian", "minor", "minor pentatonic", "quartal"], "mode", MODES),
       many: one(["hardly a note", "a few notes", "some notes", "many notes", "a crowd of notes"], "density", [.3, .6, .9, 1.6, 2.6]),

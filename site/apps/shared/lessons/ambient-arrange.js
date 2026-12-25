@@ -21,7 +21,7 @@
 //   Undo: every change to the program (from either view, the mixer and the automation too) is one step, up to 100.
 //   A section with no lane of its own follows the whole presets: its row shows those regions faded. A lane that loops and is shorter than the
 //     longest is drawn again, faded, to the end of the view.
-//   Mixer (rows that make sound: drone, loops, cell, noise, chimes, cymbals, long piece): M = mute, S = solo, a volume slider, and A = show
+//   Mixer (rows that make sound: drone, loops, cell, noise, struck bell, chimes, cymbals, long piece): M = mute, S = solo, a volume slider, and A = show
 //     the volume automation lane under the track (click it to add a point, drag one, double-click one to remove it). As in MiniDaw the points
 //     ARE the level (0-100%) once there are any: the slider locks and reads "(A)". They act on the section's own mixing point (run.nodes()
 //     hubs), after its settings, so presets are not changed. Automation follows the playhead (the program's clock when playing). Kept in
@@ -35,7 +35,7 @@
 //     Go glides them in over the Transition time, Cancel puts them back (the generator's own Changes = Cued, ambient-kit.js).
 (function () {
   "use strict";
-  var AA = window.AmbientArrange = {}, HUB = { drone: "Drone", loops: "Loops", cell: "Cell", noise: "Noise", chimes: "Chimes", cymbals: "Cym", jump: "Jump" };
+  var AA = window.AmbientArrange = {}, HUB = { drone: "Drone", loops: "Loops", cell: "Cell", noise: "Noise", bell: "Bell", chimes: "Chimes", cymbals: "Cym", jump: "Jump" };
   AA.HUB = HUB;
   AA.cleanMix = function (m) { var o = {}; m = m && typeof m === "object" ? m : {}; Object.keys(HUB).forEach(function (sc) { var x = m[sc]; if (!x || typeof x !== "object") return; var v = +x.vol;
     o[sc] = { vol: isFinite(v) ? Math.max(0, Math.min(1.5, v)) : 1, mute: !!x.mute, solo: !!x.solo, autoOn: !!x.autoOn, auto: (Array.isArray(x.auto) ? x.auto : []).filter(function (p) { return Array.isArray(p) && isFinite(p[0]) && isFinite(p[1]); }).slice(0, 400).map(function (p) { return [Math.max(0, Math.min(86400, +p[0])), Math.max(0, Math.min(1, +p[1]))]; }).sort(function (a, b) { return a[0] - b[0]; }) }; }); return o; };
@@ -67,8 +67,8 @@
     var bT = button(vb, "Tracks", function () { setView("tracks"); }), bL = button(vb, "List", function () { setView("list"); });
     var allB = el("label", "amb-sl"), allC = el("input"); allC.type = "checkbox"; allC.checked = LS("amb-prog-every", "0") === "1"; allB.appendChild(allC); allB.appendChild(document.createTextNode(" Every section")); tools.appendChild(allB);
     var bdL = el("label", "amb-sl"), bdC = el("input"); bdC.type = "checkbox"; bdC.checked = AP.boardOn(); bdL.appendChild(bdC); bdL.appendChild(document.createTextNode(" Cell board in the program")); tools.appendChild(bdL);
-    bdL.title = "On: a Cell board track whose regions are board scenes (which cells are on); ⤓ on it saves the cells on now as a scene. Off: the board is left alone.";
-    bdC.onchange = function () { AP.setBoard(bdC.checked); note.textContent = bdC.checked ? "The Cell board track: ⤓ saves the cells on now as a scene; + adds a scene as a region." : "The board is left out of the program."; draw(); };
+    bdL.title = "On: a Cell board track whose regions are rows the board performs in order, or board scenes (which cells are on); ⤓ on it saves the cells on now as a scene. Off: the board is left alone.";
+    bdC.onchange = function () { AP.setBoard(bdC.checked); note.textContent = bdC.checked ? "The Cell board track: + adds rows to perform in order, or a scene; ⤓ saves the cells on now as a scene." : "The board is left out of the program."; draw(); };
     allC.onchange = function () { localStorage.setItem("amb-prog-every", allC.checked ? "1" : "0"); draw(); };
     var bnB = button(tools, "⤓ Bounce to lanes", function () { bounce(); }); bnB.title = "Every section with no lane of its own gets one, holding its settings as they are now";
     var cueS = el("span", "amb-arr-cue"), cueL = el("label", "amb-sl"), cueC = el("input"); cueC.type = "checkbox"; cueC.setAttribute("aria-describedby", "amb-arr-cue-n"); cueL.appendChild(cueC); cueL.appendChild(document.createTextNode(" Cue changes")); cueS.appendChild(cueL);
@@ -117,7 +117,7 @@
     function setLoop(on) { loop.on = on; if (on && !(loop.b > loop.a + 1)) { loop.a = snap(cursor); loop.b = loop.a + 60; } localStorage.setItem("amb-prog-loop", JSON.stringify(loop)); draw(); }
 
     function draw() {
-      if (view !== "tracks" || drag) return; P = G.live(); var keepX = grid.scrollLeft; grid.innerHTML = ""; rows = [];
+      bdC.checked = AP.boardOn(); if (view !== "tracks" || drag) return; P = G.live(); var keepX = grid.scrollLeft; grid.innerHTML = ""; rows = [];
       var all = lane("all"), lens = P.lanes.filter(function (l) { return l.steps.length; }).map(G.total), span = Math.max(120, Math.max.apply(null, lens.concat([0])));
       lastSpan = span; var W = Math.max(300, grid.clientWidth - 210), pxs = W / span * Math.pow(8, zoom / 100), total = span * pxs; r_pxs = pxs;
       // ruler: ticks, the loop band; click = playhead, drag = loop

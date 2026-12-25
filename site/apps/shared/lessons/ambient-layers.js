@@ -1,7 +1,7 @@
 // ambient-layers.js — more noise beds and more drones on top of the Ambient Generator's own (ambient-kit.js calls AmbientLayers.attach(w, H) before the
 // LFO targets are listed). Layer 1 is the generator's own drone / noise, untouched; noise has layers 2-4 here, the drone 2-3.
 // Each layer's settings are ordinary controls, so presets, cued changes and transitions treat them like the rest:
-//   noise  noise<n> (level) n<n>color n<n>swell n<n>rate     drone  drone<n> (level) d<n>type d<n>ddet d<n>pos d<n>move d<n>harm d<n>cut
+//   noise  noise<n> (level) n<n>color n<n>swell n<n>rate     drone  drone<n> (level) d<n>type d<n>ddet d<n>pos d<n>move d<n>age d<n>harm d<n>cut
 // and the rest is in the flat settings as  "nl:<n>" = ten EQ bands "0 -3 ..",  "dl:<n>" = voices "st,ct,lvl,ratio,place st,ct,..",
 // "nl:mute" / "dl:mute" = "1 3". A layer is there when its nl: / dl: key is; keys of layers that are not there are not saved.
 // LFOs reach only a layer's level. All drone layers together have twelve voices (the oscillators are what a phone runs out of).
@@ -9,9 +9,9 @@
 (function () {
   "use strict";
   var AL = window.AmbientLayers = {}, MAX = { noise: 4, drone: 3 }, KINDS = ["noise", "drone"], PRE = { noise: "nl:", drone: "dl:" }, VOICES = 12;
-  var PART = { noise: { color: "pink", swell: .3, rate: .07 }, drone: { type: "pad", ddet: 1, pos: 1.5, move: 1, harm: 48, cut: 3 } };
+  var PART = { noise: { color: "pink", swell: .3, rate: .07 }, drone: { type: "pad", ddet: 1, pos: 1.5, move: 1, age: 2, harm: 48, cut: 3 } };
   var DR = window.AmbientDrones || null, PLAIN = { pos: function (v) { return ["sine", "triangle", "pulse", "hollow"][Math.round(v)] + " " + v.toFixed(2); }, move: function (v) { return v < .01 ? "still" : Math.round(v * 100) + "%"; } };
-  AL.re = /^(noise[2-4]|drone[23]|n[2-4](color|swell|rate)|d[23](type|ddet|pos|move|harm|cut))$/;
+  AL.re = /^(noise[2-4]|drone[23]|n[2-4](color|swell|rate)|d[23](type|ddet|pos|move|age|harm|cut))$/;
   function fin(x) { return typeof x === "number" && isFinite(x); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function key(kind, n, p) { return p ? kind[0] + n + p : kind + n; }
@@ -68,7 +68,7 @@
         if (kind === "drone") vs.forEach(function (x, i) { ["st", "ct", "lvl", "r", "h"].forEach(function (f) { if (x[f] != null) o["voice:" + (i + 1) + ":" + f] = x[f]; }); }); return o; }
       Object.keys(cur).forEach(function (k) { o[k] = cur[k]; });
       if (kind === "noise") { o["noise" + n] = ref && ref[0] === "n" ? Math.max(cur["noise" + n] || 0, .2) : v.noise; ["color", "swell", "rate"].forEach(function (p) { o["n" + n + p] = v[p]; }); var e = []; for (var i = 0; i < 10; i++) e.push(v["eq:" + i] || 0); o["nl:" + n] = e.join(" "); }
-      else { o["drone" + n] = v.drone; [["type", "dtype"], ["ddet", "ddet"], ["pos", "wtPos"], ["move", "wtMove"], ["harm", "wtHarm"], ["cut", "wtCut"]].forEach(function (p) { o["d" + n + p[0]] = v[p[1]]; }); o["dl:" + n] = voicesText(vs); }
+      else { o["drone" + n] = v.drone; [["type", "dtype"], ["ddet", "ddet"], ["pos", "wtPos"], ["move", "wtMove"], ["age", "wtAge"], ["harm", "wtHarm"], ["cut", "wtCut"]].forEach(function (p) { if (v[p[1]] == null && p[0] === "age") return; o["d" + n + p[0]] = v[p[1]]; }); o["dl:" + n] = voicesText(vs); }
       return o; };
     // a new layer: a noise that is not in use yet; a drone of the other kind with up to four voices
     L.add = function (kind) {
@@ -107,8 +107,8 @@
       slots("drone").forEach(function (n) { var p = panes.drone[n] = el("div"), c = head(p, "drone", n); dp.appendChild(p);
         w.num("drone" + n, { label: "Drone " + n + " level", min: 0, max: 1, step: .002, value: 0, fmt: pct }, c).el.classList.add("amb-fader");
         w.pick("d" + n + "type", "Drone " + n, DR ? DR.OPTS : [["saw", "Detuned saws"], ["pad", "Wavetable pad (scanning)"]], "pad", c);
-        [["ddet", "ddet"], ["pos", "wtPos"], ["move", "wtMove"], ["harm", "wtHarm"], ["cut", "wtCut"]].forEach(function (x) { w.num("d" + n + x[0], Object.assign({}, H.knobs[x[1]], { value: PART.drone[x[0]] }, DR && (x[0] === "pos" || x[0] === "move") ? { fmt: DR.fmt(function () { return w.P["d" + n + "type"]; }, x[0], PLAIN[x[0]]) } : {}), c); });
-        if (DR) DR.labels(function () { return w.P["d" + n + "type"]; }, { pos: w.c["d" + n + "pos"], move: w.c["d" + n + "move"] }, { pos: ["Scan position", PLAIN.pos], move: ["Scan movement", PLAIN.move] });
+        [["ddet", "ddet"], ["pos", "wtPos"], ["move", "wtMove"], ["age", "wtAge"], ["harm", "wtHarm"], ["cut", "wtCut"]].forEach(function (x) { if (!H.knobs[x[1]]) return; w.num("d" + n + x[0], Object.assign({}, H.knobs[x[1]], { value: PART.drone[x[0]] }, DR && (x[0] === "pos" || x[0] === "move") ? { fmt: DR.fmt(function () { return w.P["d" + n + "type"]; }, x[0], PLAIN[x[0]]) } : {}), c); });
+        if (DR) DR.labels(function () { return w.P["d" + n + "type"]; }, { pos: w.c["d" + n + "pos"], move: w.c["d" + n + "move"], age: w.c["d" + n + "age"] }, { pos: ["Scan position", PLAIN.pos], move: ["Scan movement", PLAIN.move] });
         panes.voices[n] = el("div"); vp.appendChild(panes.voices[n]); });
       var a = nb.children[0]; nb.insertBefore(np, a.nextSibling); nb.insertBefore(ns, np); var b = dn.children[0]; [vp, vs, dp, ds].forEach(function (x) { dn.insertBefore(x, b.nextSibling); });
       L.boxes = { nstrip: ns, npane: np, dstrip: ds, dpane: dp };

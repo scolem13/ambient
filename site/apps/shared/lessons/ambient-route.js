@@ -1,10 +1,10 @@
 // ambient-route.js — the Ambient Generator's routing picture (AmbientRoute.attach(w, parts)). Every source reaches four places (straight out, reverb,
-// tape echo, fancy delay), each by its own send: controls "sd" + Drone | Loops | Cell | Noise | Chimes + D | R | E | F, made in ambient-kit.js, 1 = as it
+// tape echo, fancy delay), each by its own send: controls "sd" + Drone | Loops | Cell | Noise | Chimes | Bell + D | R | E | F, made in ambient-kit.js, 1 = as it
 // always was; sdEchoR and sdFancyR are the two delays' way into the reverb. A line is as thick as what goes along it now. The traces are the last 6 s
 // of each part's level, so a chopped one shows. run.nodes() = the points that are measured.
 (function () {
   "use strict";
-  var AR = window.AmbientRoute = {}, SRC = [["Drone", "Drone"], ["Loops", "Loops"], ["Cell", "Cell"], ["Noise", "Noise"], ["Chimes", "Wind chimes"]], DST = [["D", "Straight out"], ["R", "Reverb"], ["E", "Tape echo"], ["F", "Fancy delay"]];
+  var AR = window.AmbientRoute = {}, SRC = [["Drone", "Drone"], ["Loops", "Loops"], ["Cell", "Cell"], ["Noise", "Noise"], ["Chimes", "Wind chimes"], ["Bell", "Struck bell"]], DST = [["D", "Straight out"], ["R", "Reverb"], ["E", "Tape echo"], ["F", "Fancy delay"]];
   AR.SRC = SRC; AR.DST = DST;
   AR.attach = function (w, parts) {
     var el = SynthKit.kit.el, button = SynthKit.kit.button, box = parts.boxes.route; if (!box) return; var NS = "http://www.w3.org/2000/svg";
@@ -12,7 +12,7 @@
     function mk(t, o, txt) { var e = document.createElementNS(NS, t); Object.keys(o).forEach(function (k) { e.setAttribute(k, o[k]); }); if (txt) e.textContent = txt; svg.appendChild(e); return e; }
     var C = { D: "#b7b5ac", R: "#57c9ba", E: "#e0a44a", F: "#e07bb0" }, lines = [], N = {};
     function pos(id, x, y, wd, label, col) { N[id] = { x: x, y: y, w: wd, label: label, col: col || "#50555a" }; }
-    SRC.forEach(function (s, i) { pos(s[0], 8, 22 + i * 64, 108, s[1]); }); pos("E", 300, 22, 130, "Tape echo", C.E); pos("F", 300, 110, 130, "Fancy delay", C.F); pos("R", 420, 212, 130, "Reverb", C.R); pos("S", 250, 258, 110, "Shimmer", C.R); pos("D", 440, 300, 110, "Straight out", C.D); pos("comp", 612, 150, 100, "Compressor"); pos("lim", 742, 150, 72, "Limiter");
+    SRC.forEach(function (s, i) { pos(s[0], 8, 22 + i * 57, 108, s[1]); }); pos("E", 300, 22, 130, "Tape echo", C.E); pos("F", 300, 110, 130, "Fancy delay", C.F); pos("R", 420, 212, 130, "Reverb", C.R); pos("S", 250, 258, 110, "Shimmer", C.R); pos("D", 440, 300, 110, "Straight out", C.D); pos("comp", 612, 150, 100, "Compressor"); pos("lim", 742, 150, 72, "Limiter");
     function line(a, b, col, lev) { var p = N[a], q = N[b], x1 = p.x + p.w, y1 = p.y + 17, x2 = q.x, y2 = q.y + 17, m = Math.max(30, Math.abs(x2 - x1) / 2); lines.push({ e: mk("path", { d: "M" + x1 + " " + y1 + "C" + (x1 + m) + " " + y1 + " " + (x2 - m) + " " + y2 + " " + x2 + " " + y2, fill: "none", stroke: col, "stroke-width": 1, "stroke-linecap": "round" }), f: lev }); }
     function c(k) { return w.modValue && w.modTargets.some(function (t) { return t.k === k; }) ? w.modValue(k) : w.c[k] ? w.c[k].value : 0; }
     SRC.forEach(function (s) { DST.forEach(function (d) { if (!w.c["sd" + s[0] + d[0]]) return; line(s[0], d[0], C[d[0]], function () { var k = "sd" + s[0] + d[0], v = lev[s[0]] * w.c[k].value; return d[0] === "E" ? v * c("echo") : d[0] === "F" ? (w.P.f2 === "off" ? 0 : v * c("f2mix")) : v; }); }); });

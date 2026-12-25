@@ -1,28 +1,28 @@
 // ambient-cell.js — the Ambient Generator's cell: a very short melody, played again and again and varied by chance. Load before ambient-kit.js.
-//   w.P.cellNotes = [{ st, d }]   st = semitones from the loops' root (w.loopRoot()) or null for a rest, d = length in eighth notes.
-//   Saved as "cell:notes" = "0:2 4:1 r:1 7:4" (AmbientCell.parse / .format). Controls: every key starting with "cell" (scope "cell").
+//   w.P.cellNotes = [{ st, d }]   st = semitones from the loops' root (w.loopRoot()) or null for a rest, d = length in eighth notes, g = 1: a grace note.
+//   Saved as "cell:notes" = "0:2 4:1 r:1 7:4" ("0g:0.2" = a grace note, {C} in ABC; AmbientCell.parse / .format). Controls: every key starting with "cell" (scope "cell").
 //   AmbientCell.read(abc, fifths) -> { notes: [{ m, d }] } or { error }; L:1/8; pitches go through AmbientNotes.read.
 //   AmbientCell.vary(cell, P, rnd, pcs) -> { items: [{ st, d, at, len, v }], total, did: ["..."] }: at / len in eighths, after rubato. P = the chances.
 //   AmbientCell.engine(api) -> { tick(now), ask(plain), last }: api = { P(), V(k), play(st, t, dur, v), pcs() }
 (function () {
   "use strict";
-  var AC = window.AmbientCell = {}, MAX = 24;
-  AC.parse = function (t) { var out = []; String(t == null ? "" : t).split(/\s+/).forEach(function (x) { var m = /^(r|-?\d+):(\d+(?:\.\d+)?)$/.exec(x); if (!m || out.length >= MAX) return; var s = m[1] === "r" ? null : +m[1], d = +m[2]; if ((s == null || Math.abs(s) <= 48) && d > 0 && d <= 32) out.push({ st: s, d: d }); }); return out; };
-  AC.format = function (a) { return a.map(function (x) { return (x.st == null ? "r" : x.st) + ":" + +x.d.toFixed(4); }).join(" "); };
+  var AC = window.AmbientCell = {}, MAX = 32, GR = .2;   // GR: a grace note's length, taken from the note after it
+  AC.parse = function (t) { var out = []; String(t == null ? "" : t).split(/\s+/).forEach(function (x) { var m = /^(r|-?\d+)(g?):(\d+(?:\.\d+)?)$/.exec(x); if (!m || out.length >= MAX) return; var s = m[1] === "r" ? null : +m[1], d = +m[3]; if ((s == null || Math.abs(s) <= 48) && d > 0 && d <= 32) out.push(m[2] && s != null ? { st: s, d: Math.min(d, .5), g: 1 } : { st: s, d: d }); }); return out; };
+  AC.format = function (a) { return a.map(function (x) { return (x.st == null ? "r" : x.st) + (x.g ? "g" : "") + ":" + +x.d.toFixed(4); }).join(" "); };
   AC.read = function (text, f) {
-    var re = /((?:\^\^|\^|__|_|=)?[A-Ga-g][,']*|[zx])(\d*)(\/*)(\d*)|([\s|:]+)|(.)/g, m, ns = [], pit = [], k = 0;
-    while ((m = re.exec(String(text)))) { if (m[6]) return { error: "“" + m[6] + "” can't be used here. Write single notes and rests: C D E … c d e, z for a rest, ^ sharp, _ flat, , and ' for octaves, then a length in eighth notes (C2 is a quarter, C/ a sixteenth)." }; if (!m[1]) continue;
+    var re = /((?:\^\^|\^|__|_|=)?[A-Ga-g][,']*|[zx])(\d*)(\/*)(\d*)|([\s|:]+)|(.)/g, m, ns = [], pit = [], k = 0, gr = false;
+    while ((m = re.exec(String(text)))) { if (m[6] === "{" || m[6] === "}") { gr = m[6] === "{"; continue; } if (m[6]) return { error: "“" + m[6] + "” can't be used here. Write single notes and rests: C D E … c d e, z for a rest, ^ sharp, _ flat, , and ' for octaves, then a length in eighth notes (C2 is a quarter, C/ a sixteenth); {C} is a grace note." }; if (!m[1]) continue;
       var d = (m[2] ? +m[2] : 1) / (m[4] ? +m[4] * (m[3].length > 1 ? Math.pow(2, m[3].length - 1) : 1) : Math.pow(2, m[3].length)); if (!(d > 0 && d <= 32)) return { error: "The length of “" + m[0] + "” has to be more than 0 and at most 32 eighths." };
-      var rest = /^[zx]$/.test(m[1]); ns.push({ m: rest ? null : 0, d: d }); if (!rest) pit.push(m[1]); }
+      var rest = /^[zx]$/.test(m[1]); ns.push(gr && !rest ? { m: 0, d: GR, g: 1 } : { m: rest ? null : 0, d: d }); if (!rest) pit.push(m[1]); }
     if (ns.length > MAX) return { error: "A cell has at most " + MAX + " notes and rests." };
     var r = window.AmbientNotes ? AmbientNotes.read(pit.join(" "), f) : { error: "ambient-notes.js is missing" }; if (r.error) return r;
     ns.forEach(function (n) { if (n.m != null) n.m = r.notes[k++]; }); return { notes: ns };
   };
   function len(d) { if (Math.abs(d - 1) < 1e-6) return ""; for (var i = 0, D = [1, 2, 4, 8, 3, 6, 16]; i < D.length; i++) if (Math.abs(d * D[i] - Math.round(d * D[i])) < 1e-4) return Math.round(d * D[i]) + (D[i] > 1 ? "/" + D[i] : ""); return String(Math.max(1, Math.round(d))); }
-  AC.write = function (items, root, f) { var n = AmbientNotes.write(items.filter(function (x) { return x.st != null; }).map(function (x) { return root + x.st; }), f), k = 0; return items.map(function (x) { return (x.st == null ? "z" : n[k++]) + len(x.d); }).join(" "); };
+  AC.write = function (items, root, f) { var n = AmbientNotes.write(items.filter(function (x) { return x.st != null; }).map(function (x) { return root + x.st; }), f), k = 0; return items.map(function (x) { return x.g && x.st != null ? "{" + n[k++] + "}" : (x.st == null ? "z" : n[k++]) + len(x.d); }).join(" "); };
 
   AC.vary = function (cell, P, R, pcs) {
-    var a = cell.map(function (x) { return { st: x.st, d: x.d }; }), did = [], i, t;
+    var a = cell.map(function (x, n) { var b = cell[n - 1]; return { st: x.st, d: b && b.g && !x.g ? Math.max(.1, x.d - b.d) : x.d, g: x.g }; }), did = [], i, t;
     function hit(k) { return R() < P[k]; }
     function pick(n) { return Math.floor(R() * n); }
     function notes() { return a.filter(function (x) { return x.st != null; }); }
@@ -48,7 +48,7 @@
     if (P.cellTmpA > 0 && hit("cellTmp")) { sc = Math.pow(2, (R() * 2 - 1) * P.cellTmpA); did.push(sc > 1 ? "slower" : "faster"); }
     var w = rub ? on.map(function (o, n) { if (!n) return 0; var x = o / T, z = T * (x + lean * A * .13 * Math.sin(2 * Math.PI * x)); return n === a.length ? T * (1 + A * .3) : z + (R() * 2 - 1) * A * .32 * Math.min(a[n - 1].d, a[n].d); }) : on.slice();
     for (i = 1; i < w.length; i++) w[i] = Math.max(w[i], w[i - 1] + .12 * a[i - 1].d);
-    var items = a.map(function (x, n) { return { st: x.st, d: x.d, at: w[n] * sc, len: (w[n + 1] - w[n]) * sc, v: Math.max(.08, .72 * (1 - P.cellVel * .75 * R())) }; });
+    var items = a.map(function (x, n) { return { st: x.st, d: x.d, g: x.g, at: w[n] * sc, len: (w[n + 1] - w[n]) * sc, v: Math.max(.08, .72 * (1 - P.cellVel * .75 * R())) }; });
     return { items: items, total: w[w.length - 1] * sc, did: did };
   };
   AC.CH = ["cellFrag", "cellOrd", "cellInv", "cellTrn", "cellOctP", "cellOctN", "cellDrop", "cellAug", "cellRub", "cellTmp"];   // the chances
@@ -130,17 +130,17 @@
     var go = el("div", "amb-nh"); top.appendChild(go); button(go, "▶ Play a variation", function () { ask(false); }, "btn-outline-primary"); button(go, "▶ Play as written", function () { ask(true); }); button(go, "All changes to never", function () { AC.CH.forEach(function (k) { w.c[k].set(0); }); });
     var say = el("div", "amb-cue-n amb-cellsay"); say.setAttribute("aria-live", "off"); top.appendChild(say); var st2 = el("div", "amb-staff"); st2.hidden = true; top.appendChild(st2);
     function ask(plain) { if (w.P.cellSrc === "written" && !w.P.cellNotes.some(function (x) { return x.st != null; })) { err.textContent = "Write a note first."; return; } if (w.c.cell.value < .01) w.c.cell.set(1); if (!w.running) w.start(); var n = 0, iv = setInterval(function () { var r = w.run(); if (r) r.cell.ask(plain); if (r || ++n > 40) clearInterval(iv); }, 100); }
-    function add(m) { if (w.P.cellNotes.length >= 24) { err.textContent = "A cell has at most 24 notes and rests."; return; } set(w.P.cellNotes.concat([{ st: m == null ? null : m - w.loopRoot(), d: L }])); }
+    function add(m) { if (w.P.cellNotes.length >= MAX) { err.textContent = "A cell has at most " + MAX + " notes and rests."; return; } set(w.P.cellNotes.concat([{ st: m == null ? null : m - w.loopRoot(), d: L }])); }
     function set(a) { w.P.cellNotes = a; err.textContent = ""; draw(); } w.setCell = set;
     function text() { return AC.write(w.P.cellNotes, w.loopRoot(), F()); }
     function eng(box, items) { if (!window.ABCJS) return; var z = window.ABC_ZOOM || 1, n = items.filter(function (x) { return x.st != null; }), mean = n.reduce(function (s, x) { return s + x.st; }, 0) / (n.length || 1) + w.loopRoot(); ABCJS.renderAbc(box, "X:1\nL:1/8\nM:none\nK:" + K[F()] + (mean < 57 ? " clef=bass" : " clef=treble") + "\n" + (items.length ? AC.write(items, w.loopRoot(), F()) : "x4") + " |]\n", { staffwidth: 110 + items.length * 36, scale: .9 * z, add_classes: true, paddingtop: 2, paddingbottom: 2, paddingleft: 4, paddingright: 4 }); }
     function draw() { if (document.activeElement !== inp) inp.value = text(); eng(st, w.P.cellNotes); } w.drawCell = draw;
     inp.onchange = function () { var r = AC.read(inp.value, F()); if (r.error) { err.textContent = r.error; return; } var bad = r.notes.filter(function (n) { return n.m != null && Math.abs(n.m - w.loopRoot()) > 48; })[0]; if (bad) { err.textContent = "That is too far from the key note (four octaves at most)."; return; }
-      set(r.notes.map(function (n) { return { st: n.m == null ? null : n.m - w.loopRoot(), d: n.d }; })); inp.value = text(); };
+      set(r.notes.map(function (n) { return { st: n.m == null ? null : n.m - w.loopRoot(), d: n.d, g: n.g }; })); inp.value = text(); };
     var dn = w.drawNotes; if (dn) w.drawNotes = function () { dn(); draw(); }; ["key", "mode"].forEach(function (k) { w.c[k].el.addEventListener("change", draw); });
     var seen = null, root = null; setInterval(function () { if (!box.clientWidth) return; silent(); var r = w.run(), E = r && r.cell, l = E && E.last, sig = w.loopRoot() + "," + F(); if (sig !== root) { if (root != null) draw(); root = sig; }
       if (l && l !== seen) { seen = l; st2.hidden = false; eng(st2, l.v.items); } if (E) { say.textContent = l ? (r.ctx.currentTime < l.end ? "Now: " : E.rested ? "Its turn passed in silence. Before that: " : "Last: ") + (l.v.did.join(", ") || "as written") : ""; }
-      if (l) { var k = 0, n = [].filter.call(st2.querySelectorAll(".abcjs-note"), function (x) { return !x.classList.contains("abcjs-rest"); }); l.v.items.forEach(function (x, i) { if (x.st == null) return; var e = n[k++], nx = l.v.items[i + 1]; if (e) e.classList.toggle("amb-celllit", r.ctx.currentTime >= x.t && r.ctx.currentTime < (nx ? nx.t : l.end)); }); } }, 60);
+      if (l) { var k = 0, n = [].filter.call(st2.querySelectorAll(".abcjs-note"), function (x) { return !x.classList.contains("abcjs-rest"); }); l.v.items.forEach(function (x, i) { if (x.st == null || x.g) return; var e = n[k++], nx = l.v.items[i + 1]; if (e) e.classList.toggle("amb-celllit", r.ctx.currentTime >= x.t && r.ctx.currentTime < (nx ? nx.t : l.end)); }); } }, 60);
     draw();
   };
   // a cell's notes on a staff (the Cell panel's drawing, for the board too): items [{ st (semitones from root) | null, d (eighths) }]

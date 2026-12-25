@@ -19,7 +19,7 @@
       w.myPresets.list().forEach(function (p) { sounds.push({ name: p.name, look: PLAIN, v: w.fullSettings(p.v || {}) }); });
       at = sounds.findIndex(function (s) { return s.p && isNow(s.p); }); if (at < 0) { sounds.unshift({ name: "As you set it", look: PLAIN, v: now }); at = 0; }
     }
-    var INST = { piano: "piano", rhodes: "electric piano", flute: "flute", cbell: "church bells", kbell: "Korean temple bells", jbell: "Japanese temple bells", mbar: "metal bars", wbar: "wooden bars", chime: "chime tubes", bell: "synth bell" };
+    var INST = { piano: "piano", rhodes: "electric piano", flute: "flute", cbell: "church bells", kbell: "Korean temple bells", jbell: "Japanese temple bells", sbowl: "singing bowls", mybell: "a bell of my own", hammond: "organ", softly: "soft swells", glass: "bowed glass", woodbar: "wooden bars", metalbar: "metal bars", mbar: "metal bars", wbar: "wooden bars", chime: "chime tubes", bell: "synth bell" };
     function about() { var k = w.names.KEYS.filter(function (x) { return x[0] === String(w.P.key); })[0], m = w.c.mode.el.querySelector("select"), n = w.P.loops; return n + (n === 1 ? " loop" : " loops") + " on " + (INST[w.P.inst] || "its own sounds") + ", " + (k ? k[1] + " " : "") + m.options[m.selectedIndex].textContent.replace(/ \(.*/, "").toLowerCase(); }
 
     // ---- sound

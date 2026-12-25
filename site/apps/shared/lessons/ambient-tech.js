@@ -1,7 +1,7 @@
 // ambient-tech.js — four ambient techniques for the Ambient Generator (load before ambient-kit.js, which works without it). Research and
 // sources: research_notes/ambient-related-techniques.md, scripts/sources/ambient-techniques.py.
 //   ta*    Tape delay system: one AudioWorklet, a stereo line of 3-30 s with feedback, made when it is first needed. What goes in: taCell,
-//          taLoops, taDrone, taChimes, taJump, and the microphone (w.tape.mic(true): never saved, off at Stop). In the loop: feedback
+//          taLoops, taDrone, taChimes, taBell, taJump, and the microphone (w.tape.mic(true): never saved, off at Stop). In the loop: feedback
 //          (at most .97), a low-pass, a little wow, tanh, so it cannot run away. taHold "on": the line plays round bit for bit, nothing goes in.
 //   ji     Drone voices by ratio: w.P.voices[j].r = "3/2" (over the drone's key note, instead of .st) and .h (-1..1), its place in the spread:
 //          hz = key note x r x cents + h x jiHz. Saved as "voice:n:r" / "voice:n:h". AmbientTech.hz(root, v, jiHz).
@@ -13,7 +13,7 @@
 (function () {
   "use strict";
   var AT = window.AmbientTech = {};
-  AT.DEF = { taMix: 0, taTime: 5, taFb: .8, taTone: 3500, taWow: .2, taHold: "off", taVerb: .2, taCell: 1, taLoops: 1, taDrone: 0, taChimes: 0, taJump: 1, taMic: 1, jiHz: 0, wear: 0, wearDark: .8, wearDrop: .8, jumpLvl: 0, jumpN: 5, jumpEvery: 90, jumpFrom: "play", jumpInst: "bell", jumpOct: 0 };
+  AT.DEF = { taMix: 0, taTime: 5, taFb: .8, taTone: 3500, taWow: .2, taHold: "off", taVerb: .2, taCell: 1, taLoops: 1, taDrone: 0, taChimes: 0, taBell: 0, taJump: 1, taMic: 1, jiHz: 0, wear: 0, wearDark: .8, wearDrop: .8, jumpLvl: 0, jumpN: 5, jumpEvery: 90, jumpFrom: "play", jumpInst: "bell", jumpOct: 0 };
   AT.CELL = { cellSrc: "written", cellLen: 8, cellLock: .8, cellRange: 7, cellEucN: 0, cellEucK: 3, cellEucR: 0 };
   // ---- the tape
   function code() {
@@ -85,7 +85,7 @@
     var d = box("tape", "Tape delay system: a long echo that feeds back into itself"), g = grp(d);
     num(g, "taMix", "Tape level", 0, 1.2, .01, off); num(g, "taTime", "Time round the tape", 3, 30, .1, function (v) { return v.toFixed(1) + " s"; }); num(g, "taFb", "Feedback", 0, .97, .01, pct); num(g, "taTone", "Tone", 400, 12000, 0, K.fmtHz, true); num(g, "taWow", "Wobble", 0, 1, .01, off); num(g, "taVerb", "Into the reverb", 0, 1, .01, off);
     w.pick("taHold", "Hold", [["off", "Off"], ["on", "Freeze (loop for ever)"]], "off", g);
-    g = grp(d, "What goes in"); [["taCell", "Cells"], ["taLoops", "Loops"], ["taDrone", "Drone"], ["taChimes", "Wind chimes"], ["taJump", "Long piece"], ["taMic", "Microphone"]].forEach(function (x) { num(g, x[0], x[1], 0, 1.5, .01, off); });
+    g = grp(d, "What goes in"); [["taCell", "Cells"], ["taLoops", "Loops"], ["taDrone", "Drone"], ["taChimes", "Wind chimes"], ["taBell", "Struck bell"], ["taJump", "Long piece"], ["taMic", "Microphone"]].forEach(function (x) { num(g, x[0], x[1], 0, 1.5, .01, off); });
     d = box("wear", "Wear: the tapes get old"); g = grp(d); num(g, "wear", "Wears out", 0, 1, .01, function (v) { return v < .005 ? "never" : "in " + AT.mins(AT.life(v)); }); num(g, "wearDark", "Gets darker", 0, 1, .01, off); num(g, "wearDrop", "Drops out", 0, 1, .01, off);
     d = box("jump", "Long piece: pointers that jump"); g = grp(d); num(g, "jumpLvl", "Long piece level", 0, 1.5, .01, off); w.pick("jumpInst", "Sound", insts.filter(function (x) { return x[0] !== "same"; }), D.jumpInst, g); num(g, "jumpN", "Pointers", 1, 5, 1, String); num(g, "jumpEvery", "Jump every", 10, 300, 5, function (v) { return Math.round(v) + " s"; }); num(g, "jumpOct", "Octave", -3, 3, 1, function (v) { return v ? (v > 0 ? "+" : "") + v : "as written"; }); w.pick("jumpFrom", "Counts from", [["play", "when you press Play"], ["clock", "1 December 2026 (the same for everyone)"]], "play", g);
     w.wornAt = 0; w.renew = function () { w.wornAt = 0; w.wearGen = (w.wearGen || 0) + 1; var r = w.run && w.run(); if (r && r.tech) r.tech.renew(); };
@@ -104,7 +104,7 @@
       if (made || dead || V("taMix") < .003) return; made = true;
       N.in = c.createGain(); N.out = c.createGain(); N.rev = c.createGain(); N.out.gain.value = N.rev.gain.value = 0; N.ready = AT.load(c).then(function () {
         if (dead) return; T = AT.node(c); T.port.onmessage = function (e) { N.meter = e.data; }; send(); N.in.connect(T); T.connect(N.out); T.connect(N.rev); N.out.connect(a.out); N.rev.connect(a.revIn);
-        [["taCell", "Cell"], ["taLoops", "Loops"], ["taDrone", "Drone"], ["taChimes", "Chimes"], ["taJump", "Jump"]].forEach(function (x) { if (!a.hubs[x[1]]) return; var g = c.createGain(); g.gain.value = w.P[x[0]]; a.hubs[x[1]].connect(g); g.connect(N.in); ins[x[0]] = g; }); ins.taMic = c.createGain(); ins.taMic.gain.value = w.P.taMic; ins.taMic.connect(N.in); if (mic) mic.connect(ins.taMic); level();
+        [["taCell", "Cell"], ["taLoops", "Loops"], ["taDrone", "Drone"], ["taChimes", "Chimes"], ["taBell", "Bell"], ["taJump", "Jump"]].forEach(function (x) { if (!a.hubs[x[1]]) return; var g = c.createGain(); g.gain.value = w.P[x[0]]; a.hubs[x[1]].connect(g); g.connect(N.in); ins[x[0]] = g; }); ins.taMic = c.createGain(); ins.taMic.gain.value = w.P.taMic; ins.taMic.connect(N.in); if (mic) mic.connect(ins.taMic); level();
       }).catch(function (e) { console.warn("Ambient Generator: the tape delay needs AudioWorklet. " + e.message); });
     }
     // wear: a chain (filter and holes) for each place notes go, made only once something has worn

@@ -18,6 +18,7 @@
       ["Space and tone", "space", ["f:verb", "decay", "f:echo", "fb", "f:shim", "shimI", "shimT"], []],
       ["Fancy delay", null, ["f2", "f:f2mix", "f2time", "f2fb", "f2int"], []],
       ["Noise", "noise", ["color", "f:noise", "room", "swell", "rate"], ["^nstrip", "^npane", ".amb-eq:not(.amb-leq)"]],
+      ["Struck bell", "bell", ["f:sbLvl", "sbKind", "sbPitch", "sbNote", "sbEvery", "sbVary", "sbHard"], [".amb-sbmck"], "amb-m-wide"],
       ["Wind chimes", "chimes", ["f:chimes", "chTune", "chLow", "chHard", "chRing", "chLevel", "chWidth"], []],
       window.AMB_SHOW && ["Cymbal swells", "cymbals", ["f:cymbals", "cyLevel", "cyRev", "cySpeed", "cyVary", "cyWidth"], [".amb-cym .amb-ck"]],
       ["Mixer", null, [], ["mix"]],
@@ -38,7 +39,7 @@
     });
     // the phone layout: which modules each tab shows
     var TABS = [["Main", ["Presets", "Master", "Key"]], ["Notes", ["Notes"]], ["Cell", ["Cell"]], ["Board", ["Cell board"]], ["Drone", ["Drone", "Wavetable", "Drone voice", "Drone voices"]], ["Loops", ["Tape loops", "Mixer", "Wear", "Long piece"]], ["Space", ["Space and tone", "Fancy delay", "Tape delay system"]],
-      ["Routing", ["Routing"]], ["Noise", ["Noise"]], ["Bells", ["Wind chimes", "Cymbal swells"]], ["LFOs", ["LFOs"]], ["Program", ["Program"]], ["Energy", ["Energy"]]].filter(function (t) { return t[1].some(function (n) { return MODS.some(function (m) { return m[0] === n; }); }); });
+      ["Routing", ["Routing"]], ["Noise", ["Noise"]], ["Bells", ["Struck bell", "Wind chimes", "Cymbal swells"]], ["LFOs", ["LFOs"]], ["Program", ["Program"]], ["Energy", ["Energy"]]].filter(function (t) { return t[1].some(function (n) { return MODS.some(function (m) { return m[0] === n; }); }); });
     var pm = el("section", "amb-m amb-m-pre amb-m-full"), ph = el("div", "amb-mh"); ph.appendChild(el("strong", "", "Presets")); pm.appendChild(ph); pm.setAttribute("aria-label", "Presets");
     [].forEach.call(w.body.children, function (x) { if (x.matches(".sk-presets")) els.push([x, pm, false]); }); panel.insertBefore(pm, panel.firstChild);
     var tabs = false, tab = "Main", dock = el("div", "amb-dock panel-tabset"), ul = el("ul", "nav nav-tabs"), bar = el("div", "amb-dockb"), tb = {}, uid = "amb-tab-" + SynthKit.widgets.indexOf(w) + "-"; ul.setAttribute("role", "tablist"); ul.setAttribute("aria-label", "Parts of the generator");

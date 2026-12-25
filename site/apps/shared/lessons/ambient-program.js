@@ -6,15 +6,16 @@
 //       several morphs on different sections run at once, and a later one takes over the keys it names.
 //   Sections ("scopes"): SCOPES, scopeOf(key). A sub-preset is the keys of one section: localStorage "amb-sub" = { scope: [{ name, v }] }.
 //   Program: lanes, each { scope: "all" | section, end: "loop" | "stay" | "stop", steps: [{ p, trans, hold }] }, times in seconds; trans is the
-//       transition INTO the step. p = "f:" factory preset, "m:" one of Mine, "s:" saved sub-preset, "n:" noise preset. A section with its own
+//       transition INTO the step. p = "f:" factory preset, "m:" one of Mine, "s:" saved sub-preset, "n:" noise preset, "e:" (Cell board) rows the
+//       board performs in order, "e:Rows 1 to 5": the region's length is the players' time for them (ambient-clips.js, w.clips.perform). A section with its own
 //       lane is left alone by the "all" lane. localStorage "amb-program" (the one on screen), "amb-programs" (saved ones).
 (function () {
   "use strict";
   var AP = window.AmbientProgram = {}, SUB = "amb-sub", NOW = "amb-program", SAVED = "amb-programs";
-  var SCOPES = [["key", "Key and scale"], ["drone", "Drone"], ["loops", "Loops"], ["cell", "Cell"], ["voice", "Drone voice"], ["noise", "Noise"], ["space", "Space and tone"], ["chimes", "Wind chimes"], ["cymbals", "Cymbal swells"], ["tape", "Tape delay"], ["wear", "Wear"], ["jump", "Long piece"], ["lfo", "LFOs"], ["energy", "Energy"], ["board", "Cell board"]];
+  var SCOPES = [["key", "Key and scale"], ["drone", "Drone"], ["loops", "Loops"], ["cell", "Cell"], ["voice", "Drone voice"], ["noise", "Noise"], ["space", "Space and tone"], ["bell", "Struck bell"], ["chimes", "Wind chimes"], ["cymbals", "Cymbal swells"], ["tape", "Tape delay"], ["wear", "Wear"], ["jump", "Long piece"], ["lfo", "LFOs"], ["energy", "Energy"], ["board", "Cell board"]];
   function scopeOf(k) {
-    return /^(key|mode)$/.test(k) ? "key" : /^(voice:|dl:|drone\d$|d\d(type|ddet|pos|move|harm|cut)$|dtype$|drone$|ddet$|jiHz$|wt[A-Z])/.test(k) ? "drone" : /^cell/.test(k) ? "cell" : /^ta[A-Z]/.test(k) ? "tape" : /^wear/.test(k) ? "wear" : /^jump/.test(k) ? "jump" : /^(loop:|inst$|btype$|oct$|loops$|loopsLvl$|spread$|density$|pace$)/.test(k) ? "loops" : /^dv[A-Z]/.test(k) ? "voice" :
-      k === "lv" ? "levels" : /^(noise\d?|room|color|swell|rate|n\d(color|swell|rate))$|^(eq|nl):/.test(k) ? "noise" : /^(verb|decay|echo|fb|drive|bright|shim|shim[IT]|f2\w*|sd[A-Z]\w+)$/.test(k) ? "space" : /^(chimes$|ch[A-Z])/.test(k) ? "chimes" : /^(cymbals$|cy[A-Z]|cym:)/.test(k) ? "cymbals" :
+    return /^(key|mode)$/.test(k) ? "key" : /^(voice:|dl:|drone\d$|d\d(type|ddet|pos|move|age|harm|cut)$|dtype$|drone$|ddet$|jiHz$|wt[A-Z])/.test(k) ? "drone" : /^cell/.test(k) ? "cell" : /^ta[A-Z]/.test(k) ? "tape" : /^wear/.test(k) ? "wear" : /^jump/.test(k) ? "jump" : /^(loop:|inst$|btype$|oct$|loops$|loopsLvl$|spread$|density$|pace$)/.test(k) ? "loops" : /^dv[A-Z]/.test(k) ? "voice" :
+      k === "lv" ? "levels" : /^(noise\d?|room|color|swell|rate|n\d(color|swell|rate))$|^(eq|nl):/.test(k) ? "noise" : /^(verb|decay|echo|fb|drive|bright|shim|shim[IT]|f2\w*|sd[A-Z]\w+)$/.test(k) ? "space" : /^sb[A-Z]/.test(k) ? "bell" : /^(chimes$|ch[A-Z])/.test(k) ? "chimes" : /^(cymbals$|cy[A-Z]|cym:)/.test(k) ? "cymbals" :
         /^(l\d[srpu]|lfoAmt)$|^lfo:/.test(k) ? "lfo" : /^(energy$|en:)/.test(k) ? "energy" : "";
   }
   AP.SCOPES = SCOPES; AP.scopeOf = scopeOf;
@@ -32,7 +33,7 @@
 
   // ---- transitions
   function morphs(w, parts) {
-    var LOG = /^(bright|taTone|wtHarm|wtCut|shimT|dvA|dvR|dvCut|l\dr|d\d(harm|cut))$/, STEP = /^(loops|spread|density|pace|decay|oct|chLow|cellBase|cellOctR|cellTrnA|cellLen|cellRange|cellEuc[KNR]|jumpN|jumpOct|jumpEvery)$/, NOT = /^(stopMode|stopT|trans|cue|view)$/, g = {}, iv = 0;
+    var LOG = /^(bright|taTone|wtHarm|wtCut|shimT|dvA|dvR|dvCut|l\dr|d\d(harm|cut))$/, STEP = /^(loops|spread|density|pace|decay|oct|chLow|sbNote|sbEvery|cellBase|cellOctR|cellTrnA|cellLen|cellRange|cellEuc[KNR]|jumpN|jumpOct|jumpEvery)$/, NOT = /^(stopMode|stopT|trans|cue|view)$/, g = {}, iv = 0;
     var base = w.settings();
     // a preset as the complete flat settings: what a file leaves out is the generator's starting value
     w.fullSettings = function (v) { v = AmbientPanels.upgrade(v, base); var o = {}; Object.keys(base).forEach(function (k) { if (!NOT.test(k) && !/^(voice:|lfo:)/.test(k)) o[k] = base[k]; });
@@ -112,6 +113,7 @@
     w.sectionSettings = function (sc) { var v = w.settings(), o = { lv: 2 }; Object.keys(v).forEach(function (k) { if (scopeOf(k) === sc) o[k] = v[k]; }); return o; };
     // a reference ("f:Night", "m:My preset", "s:Deep drone", "n:Surf") -> flat settings, or null when it is not there any more
     w.resolvePreset = function (ref, sc) { var n = ref.slice(2), p, t = ref[0], by = function (x) { return x.name === n; };
+      if (sc === "board" && t === "e") { p = /(\d+)(?:\D+(\d+))?\s*$/.exec(n); if (p && !p[2]) p[2] = p[1]; return p && w.clips && w.clips.span() ? { perf: { a: Math.min(p[1], p[2]) - 1, b: Math.max(p[1], p[2]) - 1 } } : null; }
       if (sc === "board") { p = t === "s" ? saved("board").filter(by)[0] : null; return p ? { board: (p.v && p.v.cells) || [] } : null; }
       if (t === "f") { p = w.presetList.filter(by)[0]; return p ? w.factorySettings(p) : null; }
       if (t === "m") { p = w.myPresets.list().filter(by)[0]; return p ? w.fullSettings(p.v || {}) : null; }
@@ -120,14 +122,16 @@
     // the choices for a section ("all" = whole presets) put into a select
     w.presetOptions = function (s, sc, first) { var was = s.value; s.innerHTML = ""; if (first) { var o0 = el("option", "", first); o0.value = ""; s.appendChild(o0); }
       function group(lab, a, pre) { if (!a.length) return; var g = el("optgroup"); g.label = lab; a.forEach(function (p) { var o = el("option", "", p.name); o.value = pre + p.name; g.appendChild(o); }); s.appendChild(g); }
-      if (sc === "board") { group("Board scenes", saved("board"), "s:"); s.value = was; if (s.selectedIndex < 0) s.selectedIndex = 0; return; }
+      if (sc === "board") { var z = w.clips && w.clips.span(), W = z && w.clips.perf().word, refs = z ? w.clips.sections().map(function (x) { return x.ref; }) : [], whole = z && (z.a === z.b ? refs[0] : "e:" + W + " " + (z.a + 1) + " to " + (z.b + 1)); if (z && refs.indexOf(whole) < 0) refs.unshift(whole);
+        if (w.program) w.program.live().lanes.forEach(function (l) { if (l.scope === "board") l.steps.forEach(function (q) { if (q.p[0] === "e" && refs.indexOf(q.p) < 0) refs.push(q.p); }); });
+        group("Perform the rows in order", refs.map(function (x) { return { name: x.slice(2) }; }), "e:"); group("Board scenes", saved("board"), "s:"); s.value = was; if (s.selectedIndex < 0) s.selectedIndex = 0; return; }
       if (sc !== "all") group("Saved for this section", saved(sc), "s:"); if (sc === "noise") group("Noise", w.names.NOISE, "n:");
       group(sc === "all" ? "Mine" : "This section of mine", w.myPresets.list(), "m:"); group(sc === "all" ? "Built in" : "This section of", w.presetList, "f:"); s.value = was; if (s.selectedIndex < 0) s.selectedIndex = 0; };
     // a board scene: the cells in it start, every other cell that is on stops (finishing its phrase)
     w.boardCells = function () { var o = []; if (!w.clips) return o; w.clips.get().lanes.forEach(function (l) { l.slots.forEach(function (c) { if (c) o.push(c); }); }); return o; };
-    w.applyBoard = function (ids) { if (!w.clips) return; var all = w.boardCells(), on = all.filter(function (c) { return ids.indexOf(c.id) >= 0; }).map(function (c) { return c.id; }), off = all.filter(function (c) { return c.on && ids.indexOf(c.id) < 0; }).map(function (c) { return c.id; });
+    w.applyBoard = function (ids) { if (!w.clips) return; w.clips.quit(); var all = w.boardCells(), on = all.filter(function (c) { return ids.indexOf(c.id) >= 0; }).map(function (c) { return c.id; }), off = all.filter(function (c) { return c.on && ids.indexOf(c.id) < 0; }).map(function (c) { return c.id; });
       if (off.length) w.clips.play(off, false); if (on.length) w.clips.play(on, true); };
-    w.loadSub = function (sc, ref, T) { var v = w.resolvePreset(ref, sc); if (!v) return false; if (sc === "board") { w.applyBoard(v.board); return true; } if (w.layers && (sc === "noise" || sc === "drone")) v = w.layers.into(sc, v, ref); w.morph(v, T == null ? w.subGlide || 2 : T, { scopes: [sc] }); return true; };
+    w.loadSub = function (sc, ref, T) { var v = w.resolvePreset(ref, sc); if (!v) return false; if (sc === "board") { if (v.perf) return w.clips.perform({ a: v.perf.a, b: v.perf.b, secs: w.clips.perf().secs }); w.applyBoard(v.board); return true; } if (w.layers && (sc === "noise" || sc === "drone")) v = w.layers.into(sc, v, ref); w.morph(v, T == null ? w.subGlide || 2 : T, { scopes: [sc] }); return true; };
     w.saveSub = function (sc, name) { return putSub(sc, name, sc === "board" ? { cells: w.boardCells().filter(function (c) { return c.on; }).map(function (c) { return c.id; }) } : w.sectionSettings(sc)); };
     w.subPicker = function (box, sc) {
       var d = el("span", "amb-sub"), s = el("select"), nm = SCOPES.filter(function (x) { return x[0] === sc; })[0][1]; s.setAttribute("aria-label", nm + " sub-preset"); d.appendChild(s);
@@ -149,7 +153,7 @@
     function clean(P) {   // whatever came out of storage or a file -> a program that cannot break anything
       P = P && typeof P === "object" ? P : {}; var seen = {}, num = function (x, d) { x = +x; return isFinite(x) && x >= 0 ? Math.min(86400, x) : d; };
       var L = (Array.isArray(P.lanes) ? P.lanes : []).filter(function (l) { var k = l && (l.scope === "all" || SCOPES.some(function (s) { return s[0] === l.scope; })) && !seen[l.scope]; if (k) seen[l.scope] = 1; return k; })
-        .map(function (l) { return { scope: l.scope, end: /^(loop|stay|stop)$/.test(l.end) ? l.end : "loop", steps: (Array.isArray(l.steps) ? l.steps : []).filter(function (s) { return s && /^[fmsnb]:/.test(s.p); }).slice(0, 200).map(function (s) { return { p: String(s.p), trans: num(s.trans, 20), hold: num(s.hold, 60) }; }) }; });
+        .map(function (l) { return { scope: l.scope, end: /^(loop|stay|stop)$/.test(l.end) ? l.end : "loop", steps: (Array.isArray(l.steps) ? l.steps : []).filter(function (s) { return s && /^[fmsnbe]:/.test(s.p); }).slice(0, 200).map(function (s) { return { p: String(s.p), trans: num(s.trans, 20), hold: num(s.hold, 60) }; }) }; });
       if (!seen.all) L.unshift({ scope: "all", end: "loop", steps: [] });
       return { name: String(P.name || "").slice(0, 80), slide: !!P.slide, lanes: L, mix: window.AmbientArrange ? AmbientArrange.cleanMix(P.mix) : {} };
     }
@@ -164,19 +168,23 @@
     function total(l) { return l.steps.reduce(function (s, x) { return s + x.trans + Math.max(1, x.hold); }, 0); }
     function scopesFor(l) { if (l.scope !== "all") return [l.scope]; var own = P.lanes.filter(function (x) { return x.scope !== "all" && x.steps.length; }).map(function (x) { return x.scope; }); return SCOPES.map(function (s) { return s[0]; }).filter(function (s) { return own.indexOf(s) < 0; }); }
     // ---- running: each lane has its own place { i, ph: "trans" | "hold", t0, dur }
-    function enter(l, i, T, at) {
+    function enter(l, i, T, at, into) {
       var s = l.steps[i], v = s && w.resolvePreset(s.p, l.scope), q = { l: l, s: s, ph: "trans", t0: at, dur: T * 1000 }; st.at.set(l, q);
       if (!v) { msg.textContent = "“" + (s ? s.p.slice(2) : "") + "” is missing: skipped."; q.ph = "hold"; q.dur = 1000; return; }
+      if (v.perf) { q.len = secs(s); w.clips.perform({ a: v.perf.a, b: v.perf.b, secs: q.len, into: into, before: into || i ? before(l, i) : [] }); return; }
       if (l.scope === "board") { w.applyBoard(v.board); return; }
       w.morph(v, T, { scopes: scopesFor(l), slide: P.slide });
     }
+    // the board performing: a region's whole length, and the regions before step i that lead up to it without a gap (so that starting in the middle finds the players where they would be)
+    function secs(s) { return s.trans + Math.max(1, s.hold); }
+    function before(l, i) { var o = [], next = w.resolvePreset(l.steps[i].p, "board").perf.a; for (var j = i - 1; j >= 0; j--) { var v = w.resolvePreset(l.steps[j].p, "board"); if (!v || !v.perf || v.perf.b !== next - 1) break; o.unshift({ a: v.perf.a, b: v.perf.b, secs: secs(l.steps[j]) }); next = v.perf.a; } return o; }
     // where a lane is off seconds in: { i, into } (a lane that loops wraps; one that stays or stops sits on its last step)
     function placeAt(l, off) { var L = total(l); if (!L) return { i: 0, into: 0 }; if (off >= L) off = l.end === "loop" ? off % L : L - .001; var b = 0;
       for (var i = 0; i < l.steps.length; i++) { var d = l.steps[i].trans + Math.max(1, l.steps[i].hold); if (off < b + d) return { i: i, into: off - b }; b += d; } return { i: l.steps.length - 1, into: 0 }; }
     // enter lane l as if it had been running off seconds: the rest of a move, or a quick move then the rest of the hold
     function begin(l, off, t) { if (!off) { enter(l, 0, l.steps[0].trans, t); return l.steps[0].trans; }
-      var p = placeAt(l, off), s = l.steps[p.i]; if (p.into < s.trans) { enter(l, p.i, s.trans - p.into, t); return s.trans - p.into; }
-      enter(l, p.i, 1, t); var q = st.at.get(l); if (q && q.ph === "trans") q.t0 = t - (p.into - s.trans) * 1000; return 1; }
+      var p = placeAt(l, off), s = l.steps[p.i]; if (p.into < s.trans) { enter(l, p.i, s.trans - p.into, t, p.into); return s.trans - p.into; }
+      enter(l, p.i, 1, t, p.into); var q = st.at.get(l); if (q && q.ph === "trans") q.t0 = t - (p.into - s.trans) * 1000; return 1; }
     function start_(off) {
       off = Math.max(0, +off || 0); var ls = P.lanes.filter(function (l) { return l.steps.length && (l.scope !== "board" || AP.boardOn()); }); if (!ls.length) { msg.textContent = "Add a step first."; return; }
       st = { at: new Map(), paused: false, last: performance.now(), t0: performance.now(), off: off }; msg.textContent = ""; var fresh = !w.isPlaying(), t = performance.now();
@@ -190,6 +198,7 @@
       if (!st) return; if (!w.isPlaying()) { stopProg(false); return; } var now = performance.now(), dt = now - st.last; st.last = now; var ended = false;
       st.at.forEach(function (q, l) {
         if (q.done) return; var i = l.steps.indexOf(q.s);
+        if (q.len && w.clips) { w.clips.hold(st.paused); if (i >= 0 && secs(q.s) !== q.len) { var gone = (now - q.t0) / 1000 + (q.ph === "hold" ? q.s.trans : 0); q.len = secs(q.s); w.clips.retime(Math.max(1, q.len - gone)); } }
         if (q.ph === "trans" && now - q.t0 >= q.dur) { q.t0 += q.dur; q.ph = "hold"; }
         if (q.ph !== "hold") return; if (st.paused) { q.t0 += dt; return; }
         q.dur = q.s && i >= 0 ? Math.max(1, q.s.hold) * 1000 : 0;
@@ -202,7 +211,7 @@
       var live = false; st.at.forEach(function (q) { if (!q.done) live = true; }); if (!live) { st = null; clearInterval(iv); msg.textContent = "The program has ended. The sound stays as it is."; }
       paint();
     }
-    function jump(l, i) { if (!st) { var v = w.resolvePreset(l.steps[i].p, l.scope); if (v && l.scope === "board") { w.applyBoard(v.board); return; } if (v) w.morph(v, w.subGlide || 2, { scopes: scopesFor(l), slide: P.slide }); else msg.textContent = "That preset is missing."; return; } enter(l, i, l.steps[i].trans, performance.now()); paint(); }
+    function jump(l, i) { if (!st) { var v = w.resolvePreset(l.steps[i].p, l.scope); if (v && v.perf) { w.clips.perform({ a: v.perf.a, b: v.perf.b, secs: secs(l.steps[i]), before: before(l, i) }); if (!w.running) w.start(); return; } if (v && l.scope === "board") { w.applyBoard(v.board); return; } if (v) w.morph(v, w.subGlide || 2, { scopes: scopesFor(l), slide: P.slide }); else msg.textContent = "That preset is missing."; return; } enter(l, i, l.steps[i].trans, performance.now()); paint(); }
     w.program = { box: box, list: lanesBox, bar: bar, scName: scName, total: total, live: function () { return P; }, changed: function () { save(); draw(); }, get: function () { return JSON.parse(JSON.stringify(P)); }, set: function (x) { stopProg(false); P = clean(x); save(); draw(); }, run: function () { start_(0); }, runAt: function (t) { if (st) { st = null; clearInterval(iv); } start_(t); }, offset: function () { return st ? st.off : 0; }, placeAt: placeAt, stop: stopProg, jump: function (li, i) { jump(P.lanes[li], i); },
       started: function () { return st ? st.t0 : null; }, paused: function () { return !!(st && st.paused); }, state: function () { if (!st) return null; var o = []; P.lanes.forEach(function (l) { var q = st.at.get(l); if (q) o.push({ scope: l.scope, step: l.steps.indexOf(q.s), phase: q.done ? "done" : q.ph, at: (performance.now() - q.t0) / 1000 }); }); return o; } };
     // ---- the timeline and the steps
@@ -252,6 +261,8 @@
       ok: function (n) { P.name = n; var a = saved().filter(function (p) { return p.name !== P.name; }); a.push(w.program.get()); msg.textContent = write(SAVED, a) ? "Saved “" + P.name + "”." : "This browser would not keep it. Use Export."; save(); draw(); } }); });
     var dpB = button(foot2, "Delete program…", function () { var n = P.name; if (!saved().some(function (p) { return p.name === n; })) { msg.textContent = "“" + n + "” is not saved."; return; } AmbientAsk.yes(dpB, { text: "Delete the saved program “" + n + "”? Its steps stay on screen.", yes: "Delete", ok: function () { write(SAVED, saved().filter(function (p) { return p.name !== n; })); draw(); } }); });
     var nwB = button(foot2, "New", function () { AmbientAsk.yes(nwB, { text: "Clear the steps on screen?", yes: "Clear", ok: function () { w.program.set({}); } }); });
+    // keep the program under a name of its own (never over another); one that is saved already, or has no steps, is not saved again
+    w.program.keep = function (n) { var p = w.program.get(), a = saved(), j = JSON.stringify(p.lanes), k = 2, m = n; if (!p.lanes.some(function (l) { return l.steps.length; })) return ""; var ex = a.filter(function (x) { return JSON.stringify(x.lanes) === j; })[0]; if (ex) return ex.name; while (a.some(function (x) { return x.name === m; })) m = n + " (" + k++ + ")"; p.name = m; a.push(p); return write(SAVED, a) ? m : ""; };
     // a file carries the saved presets and sub-presets its steps use
     w.program.file = function () { var o = { kind: "ambient-program", version: 1, program: w.program.get(), presets: [], subs: {} }; P.lanes.forEach(function (l) { l.steps.forEach(function (s) { var n = s.p.slice(2), add = function (a, src) { var p = src.filter(function (x) { return x.name === n; })[0]; if (p && !a.some(function (x) { return x.name === n; })) a.push(p); }; if (s.p[0] === "m") add(o.presets, w.myPresets.list()); if (s.p[0] === "s") add(o.subs[l.scope] = o.subs[l.scope] || [], w.subList(l.scope)); }); }); return o; };
     w.program.importText = function (t) { var d; try { d = JSON.parse(t); } catch (e) { d = null; } if (!d || d.kind !== "ambient-program" || !d.program) { msg.textContent = "That file has no program in it."; return false; }

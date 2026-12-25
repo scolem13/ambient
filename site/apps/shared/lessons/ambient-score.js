@@ -1,9 +1,9 @@
 // ambient-score.js — everything the generator plays, written as ABC as it sounds (global AmbientScore; ambient-kit.js calls AmbientScore.attach(w, parts)
 // after AmbientNotes, and the score goes at the end of the Notes box).
 //   Notes come from w.onNote(src, midi, vel, t) (ambient-kit.js, where each sound plays a note: src 0-8 loops, 9 the Cell panel's cell,
-//   10-39 the cell board's lanes, 40+ the long piece, "chime" the wind chimes; t = AudioContext time, often a little ahead). A note is written
+//   10-39 the cell board's lanes, 40+ the long piece, "chime" the wind chimes, "bell" the struck bell; t = AudioContext time, often a little ahead). A note is written
 //   once it sounds. The drone is read from the running drone voices (their pitches; the noise has no pitch and is left out).
-//   One staff per sound that played in the window: Loops, Cell (the cell and the board), Long piece, Wind chimes, Drone.
+//   One staff per sound that played in the window: Loops, Cell (the cell and the board), Long piece, Wind chimes, Struck bell, Drone.
 //   Two views (localStorage "amb-score-view"):
 //     Timed: the music has no beat, so this lays a made-up grid on it: a bar is "Bar" seconds (2 / 4 / 8, default 4), split into eight
 //       eighths; a note is placed at the eighth it starts in and lasts until the next note on its staff (at most to the bar line), held notes
@@ -14,8 +14,8 @@
 (function () {
   "use strict";
   var AS = window.AmbientScore = {}, KN = { "-7": "Cb", "-6": "Gb", "-5": "Db", "-4": "Ab", "-3": "Eb", "-2": "Bb", "-1": "F", 0: "C", 1: "G", 2: "D", 3: "A", 4: "E", 5: "B", 6: "F#", 7: "C#" };
-  var STAVES = [["loops", "Loops"], ["cell", "Cell"], ["jump", "Long piece"], ["chime", "Wind chimes"], ["drone", "Drone"]];
-  function staffOf(src) { return src === "chime" ? "chime" : src <= 8 ? "loops" : src < 40 ? "cell" : "jump"; }
+  var STAVES = [["loops", "Loops"], ["cell", "Cell"], ["jump", "Long piece"], ["chime", "Wind chimes"], ["bell", "Struck bell"], ["drone", "Drone"]];
+  function staffOf(src) { return src === "chime" || src === "bell" ? src : src <= 8 ? "loops" : src < 40 ? "cell" : "jump"; }
   var LEN = [8, 6, 4, 3, 2, 1];
   // n eighths as tied pieces of written lengths
   AS.pieces = function (n) { var out = []; while (n > 0) { for (var i = 0; i < LEN.length; i++) if (LEN[i] <= n) { out.push(LEN[i]); n -= LEN[i]; break; } } return out; };

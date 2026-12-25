@@ -127,6 +127,8 @@
     { name: "Quartal", set: { dtype: "pad", chimes: 0, inst: "rhodes", mode: "quartal", key: "2", loops: 6, spread: 1, drone: 0.36, noise: 0.15, verb: .6, decay: 8, echo: .25, density: .7 }, voices: VOICINGS.quartal, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },
     { name: "Two tape machines (Discreet)", set: { dtype: "pad", chimes: 0, inst: "flute", mode: "pent", key: "7", loops: 2, spread: .35, density: 1.6, pace: 1.4, drone: 0.025, noise: 0.06, verb: .5, decay: 6, echo: .1, taMix: .9, taTime: 6, taFb: .86, taTone: 2600, taWow: .3, taVerb: .25 }, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },
     { name: "Frippertronics (play along)", set: { dtype: "pad", chimes: 0, inst: "flute", mode: "dorian", key: "9", loops: 2, spread: 1, density: .5, pace: 1, drone: 0, noise: 0, verb: .35, decay: 5, echo: 0, taMix: 1, taTime: 4, taFb: .92, taTone: 4500, taWow: .2, taVerb: .2 }, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },
+    { name: "In C (a clear room)", set: { dtype: "pad", chimes: 0, inst: "piano", mode: "major", key: "0", loops: 2, loopsLvl: 0, drone: 0, noise: 0, verb: .3, decay: 2.5, echo: 0, density: .5 }, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },   // for the board performing In C: everything else is silent
+    { name: "In C, ambient (a wide room)", set: { dtype: "pad", chimes: 0, inst: "piano", mode: "major", key: "0", loops: 2, loopsLvl: 0, drone: .12, noise: 0, verb: .75, decay: 10, echo: .15, density: .5, shim: .2 }, color: "pink", eq: [-18, -12, -6, -3, 0, 0, 0, -2, -6, -12] },
     { name: "Zero (blank)", zero: true, set: {} }
   ];
   function loadBank(c) {
@@ -149,7 +151,7 @@
   function partial(c, out, f, a, T60, t, att) {
     if (f > c.sampleRate * .45 || a < 1e-4) return; var g = c.createGain(), o = c.createOscillator(); att = att || .003;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + att); g.gain.setTargetAtTime(0, t + att, T60 / 6.9);
-    o.frequency.value = f; o.connect(g); g.connect(out); o.start(t); o.stop(t + att + T60 * 1.2 + .05); o.onended = function () { g.disconnect(); };
+    o.frequency.value = f; o.connect(g); g.connect(out); o.start(t); o.stop(t + att + T60 * 1.2 + .05); o.onended = function () { g.disconnect(); }; return o;
   }
   var MODAL = {
     chime: function (c, out, f1, t, v, hard, ring) {
@@ -181,8 +183,14 @@
   // owner's recording of a Vietnamese temple bell sets it.
   var TEMPLE = {
     korean: { ref: 64.35, rows: [[1, 1, 75, .34], [2.62, .8, 28, .1], [2.95, .6, 12, 1.26], [3.55, .55, 10, .32], [4.39, .45, 8, .66], [5.4, .35, 6, .5], [5.43, .3, 6, .4]] },
-    japanese: { ref: 109, rows: [[.43, .15, 60, .05], [1, 1, 45, .2], [1.98, .8, 35, .25], [2.32, .45, 10, .3], [2.95, .35, 8, .2], [2.96, .3, 8, .2], [3.21, .3, 7, .3], [3.75, .25, 6, .3], [4.28, .2, 5, .3], [4.38, .18, 5, .3], [5.2, .14, 4, .3]] }
+    japanese: { ref: 109, rows: [[.43, .15, 60, .05], [1, 1, 45, .2], [1.98, .8, 35, .25], [2.32, .45, 10, .3], [2.95, .35, 8, .2], [2.96, .3, 8, .2], [3.21, .3, 7, .3], [3.75, .25, 6, .3], [4.28, .2, 5, .3], [4.38, .18, 5, .3], [5.2, .14, 4, .3]] },
+    // singing bowl, struck. Measured: the frequencies, 314, 836, 1519, 2360, 3341, 4462 and 5696 Hz, modes (2,0) to (8,0) of a bowl 152 mm across weighing 563 g
+    // (Inacio, Henrique and Antunes, The Physics of Tibetan Singing Bowls, part 1, Table 1, bowl 2). The ring times are T60 = 6.9 / (2 pi f z) with z rising from
+    // .01 to .015 %, a choice inside their measured .002-.015 % (higher modes lose more; a hand or cushion costs up to ten times as much). Estimates: the levels, tc (contact
+    // time = tc[0] - tc[1] x hardness, a light padded mallet) and the splits (Terwagne and Bush 2011 saw "several Hz" in one small bowl; these are slower).
+    bowl: { ref: 314, tc: [.0024, .0018], rows: [[1, 1, 35, .8], [836 / 314, .6, 11, 1.3], [1519 / 314, .35, 5.2, 1.9], [2360 / 314, .2, 3.1, 2.4], [3341 / 314, .12, 2.2, 3], [4462 / 314, .07, 1.6, 3.6], [5696 / 314, .04, 1.3, 4.2]] }
   };
+  if (window.AmbientDrones) AmbientDrones.bells(TEMPLE, contact);   // the held bell drone uses the same numbers
   // Western bell types: hum, prime, tierce, quint, nominal as ratios to the prime, worked out from the tables of hum-relative ratios
   // in Hibbert, "Basic Principles of Bell Tuning" (Taylor 1980s, Mears 1859) and Lehr's Tables II and V on Hibbert's site (Thomas Both
   // 1591, van den Ghein 1615, Bourlet 1679, Eijsbouts 1955); `up` replaces upper partials where those tables give them (van den Ghein
@@ -201,25 +209,41 @@
     var W = WBELL[kind] || WBELL.westminster, k = W.r[4] / 2;
     return BELLP.map(function (p, i) { var r = i < 5 ? W.r[i] : (W.up && W.up[i]) || p[0] * k; return [r, p[1], p[2]]; });
   }
+  function myBell() { try { return window.BellEditor ? BellEditor.rows() : null; } catch (e) { return null; } }   // the bell shaped in the bell editor (bell-editor.js), kept in this browser; without one, the Korean bell
+  function myUp() { try { return window.BellEditor && BellEditor.state().base === "bowl" ? 24 : 0; } catch (e) { return 0; } }   // a bowl sounds two octaves above the big bells
   MODAL.bell = function (c, out, nom, t, v, hard, warble, type, beat) {
     var h = hard == null ? .55 : hard, depth = beat == null ? .5 : beat;
-    if (type === "korean" || type === "japanese" || type === "vietnamese") {
-      var B = TEMPLE[type === "vietnamese" ? "japanese" : type] || TEMPLE.korean, f1 = nom, sc = f1 / B.ref, tc = .015 - .01 * h;
+    if (type === "korean" || type === "japanese" || type === "vietnamese" || type === "bowl" || type === "mine") {
+      var mine = type === "mine" && myBell(), B = mine || TEMPLE[type === "vietnamese" ? "japanese" : type] || TEMPLE.korean, os = [], f1 = nom, sc = f1 / B.ref, tc = B.tc ? B.tc[0] - B.tc[1] * h : .015 - .01 * h;
       B.rows.forEach(function (r) { var f = f1 * r[0], a = v * .2 * r[1] * contact(f, tc), T = Math.min(240, r[2] / Math.pow(sc, .8)), sp = r[3] * sc;
-        partial(c, out, f - sp / 2, a, T, t, .006); partial(c, out, f + sp / 2, a * (1 - .8 * depth), T, t, .006); });   // unequal lines: the beat is stronger in some directions (Kim and Lee 2025)
+        os.push(partial(c, out, f - sp / 2, a, T, t, .006), partial(c, out, f + sp / 2, a * (1 - .8 * depth), T, t, .006)); });   // unequal lines: the beat is stronger in some directions (Kim and Lee 2025)
+      if (type === "bowl" || (mine && mine.tc)) return os;   // no log, no thud
       var n = Math.round(c.sampleRate * .08), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
       var s0 = c.createBufferSource(), lp = c.createBiquadFilter(), g0 = c.createGain(); s0.buffer = b; lp.type = "lowpass"; lp.frequency.value = 500 + 900 * h; g0.gain.value = v * .12 * (.4 + h); s0.connect(lp); lp.connect(g0); g0.connect(out); s0.start(t);   // the log's thud
-      return;
+      return os;
     }
-    var rows = bellRows(type && type.indexOf("w-") === 0 ? type.slice(2) : "westminster"), f0 = nom / rows[4][0], tc2 = .0034 - .0022 * h, T0 = 100 * (129 / f0), cents = warble == null ? 1.2 : warble;
+    var rows = bellRows(type && type.indexOf("w-") === 0 ? type.slice(2) : "westminster"), f0 = nom / rows[4][0], tc2 = .0034 - .0022 * h, T0 = 100 * (129 / f0), cents = warble == null ? 1.2 : warble, ws = [];
     rows.forEach(function (p) { var f = f0 * p[0], a = v * .16 * p[1] * contact(f, tc2) * (f > 1500 && f < 3000 ? 1 + .6 * h : 1), sp = f * cents * Math.LN2 / 1200 * (.6 + .8 * Math.random());
-      partial(c, out, f - sp / 2, a, Math.min(240, T0 * p[2]), t); partial(c, out, f + sp / 2, a, Math.min(240, T0 * p[2]), t); });
+      ws.push(partial(c, out, f - sp / 2, a, Math.min(240, T0 * p[2]), t), partial(c, out, f + sp / 2, a, Math.min(240, T0 * p[2]), t)); }); return ws;
   };
-  var VOICES = { kbell: { oct: -24, play: function (c, o, m, t, v) { MODAL.bell(c, o, mtof(m), t, v, .5, null, "korean"); } },
+  window.AmbientBells = { temple: TEMPLE, church: bellRows, contact: contact };   // for the bell editor (bell-editor.js)
+  var VOICES = { mybell: { get oct() { return myUp() - 24; }, play: function (c, o, m, t, v) { MODAL.bell(c, o, mtof(m), t, v, .5, null, "mine"); } },
+     kbell: { oct: -24, play: function (c, o, m, t, v) { MODAL.bell(c, o, mtof(m), t, v, .5, null, "korean"); } },
     jbell: { oct: -24, play: function (c, o, m, t, v) { MODAL.bell(c, o, mtof(m), t, v, .5, null, "japanese"); } },
+    sbowl: { oct: 0, play: function (c, o, m, t, v) { MODAL.bell(c, o, mtof(m), t, v, .5, null, "bowl"); } },
     cbell: { oct: -12, play: function (c, o, m, t, v, P) { MODAL.bell(c, o, mtof(m), t, v, .55, null, "w-" + (P && P.btype || "westminster")); } }, mbar: { oct: -12, play: function (c, o, m, t, v) { MODAL.bar(c, o, mtof(m), t, v, true); } },
+    softly: { oct: 0, play: function (c, o, m, t, v, P, dur) { swelling(c, o, mtof(m), t, v * .085, dur, [1, .32, .14, .07, .03], [-4, 4]); } }, glass: { oct: 0, play: function (c, o, m, t, v, P, dur) { swelling(c, o, mtof(m), t, v * .085, dur, [1, 0, .05, .1], [0, 2.5]); } },
+    woodbar: { oct: 0, play: function (c, o, m, t, v) { MODAL.bar(c, o, mtof(m), t, v * .55, false); } }, metalbar: { oct: 0, play: function (c, o, m, t, v) { MODAL.bar(c, o, mtof(m), t, v * .2, true); } },   // levelled with the piano samples (measured)
     wbar: { oct: -12, play: function (c, o, m, t, v) { MODAL.bar(c, o, mtof(m), t, v, false); } },
     chime: { oct: -12, play: function (c, o, m, t, v) { MODAL.chime(c, o, mtof(m), t, v); } } };
+  // a note with no attack: it rises over half its length (at most 1.6 s) and fades slowly after it. hs = the levels of its harmonics, dets = cents of its copies
+  var SWW = new WeakMap();
+  function swelling(c, out, f, t, v, dur, hs, dets) {
+    var W = SWW.get(c), k = hs.join(), g = c.createGain(), d = Math.max(.25, dur || 4), A = Math.max(.12, Math.min(1.6, d * .5)), R = Math.min(1.1, .35 + d * .2), end = t + d + R * 6; if (!W) SWW.set(c, W = {});
+    if (!W[k]) { var im = new Float32Array(hs.length + 1); hs.forEach(function (x, i) { im[i + 1] = x; }); W[k] = c.createPeriodicWave(new Float32Array(im.length), im, { disableNormalization: true }); }
+    g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(v / dets.length, t, A / 3); g.gain.setTargetAtTime(0, t + d, R); g.connect(out);
+    dets.forEach(function (ct, i) { var o = c.createOscillator(); o.setPeriodicWave(W[k]); o.frequency.value = f; o.detune.value = ct; o.connect(g); o.start(t); o.stop(end); if (!i) o.onended = function () { g.disconnect(); }; });
+  }
   // a soft bell, for when there are no samples (or "Synth bell" is chosen): two sines a fifth and two octaves up, slow fade
   function bell(c, out, m, t, v, dur) {
     var g = c.createGain(), f = mtof(m); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .25, t + .04); g.gain.exponentialRampToValueAtTime(.0005, t + dur); g.connect(out);
@@ -341,7 +365,7 @@
     w.body.insertBefore(pr, w.ctls);
     w.pick("key", "Key", KEYS, "5", null, function () { if (run && !w.inMorph && w.P.cue !== "cued") run.retune(); });
     w.pick("mode", "Scale", [["major", "Major"], ["lydian", "Lydian (♯4: floating)"], ["pent", "Major pentatonic"], ["dorian", "Dorian"], ["aeolian", "Natural minor"], ["minpent", "Minor pentatonic"], ["quartal", "Quartal (stacked fourths)"]], "major", null, function () { if (run && !w.inMorph && w.P.cue !== "cued") run.retune(); });
-    w.pick("inst", "Loop notes on", [["piano", "Piano (samples)"], ["rhodes", "Electric piano (samples)"], ["flute", "Flute (samples)"], ["cbell", "Church bells (model, in progress)"], ["kbell", "Korean temple bells (model)"], ["jbell", "Japanese temple bells (model)"], ["mbar", "Bass metal bars (model)"], ["wbar", "Bass wooden bars (model)"], ["chime", "Chime tubes (model)"], ["bell", "Synth bell"]], "piano", null, function () { if (run && !w.inMorph && w.P.cue !== "cued") run.inst(); });
+    w.pick("inst", "Loop notes on", [["piano", "Piano (samples)"], ["rhodes", "Electric piano (samples)"], ["flute", "Flute (samples)"], ["cbell", "Church bells (model, in progress)"], ["kbell", "Korean temple bells (model)"], ["jbell", "Japanese temple bells (model)"], ["sbowl", "Singing bowls (model)"], ["mybell", "My bell (from the bell editor)"], ["mbar", "Bass metal bars (model)"], ["wbar", "Bass wooden bars (model)"], ["chime", "Chime tubes (model)"], ["bell", "Synth bell"]], "piano", null, function () { if (run && !w.inMorph && w.P.cue !== "cued") run.inst(); });
     w.pick("btype", "Church bell type", [["westminster", "Westminster Abbey tenor (tuned)"], ["taylor", "Taylor, 1980s"], ["eijsbouts", "Eijsbouts carillon, 1955"], ["both", "Thomas Both, 1591"], ["ghein", "van den Ghein, 1615"], ["bourlet", "Bourlet, 1679"], ["mears", "Mears, 1859 (old style)"]], "westminster");
     w.num("oct", { label: "Loop octave", min: -3, max: 2, step: 1, value: 0, fmt: function (v) { return v === 0 ? "as written (F3 up)" : (v > 0 ? "+" : "") + v + (Math.abs(v) === 1 ? " octave" : " octaves"); } });
     w.num("loops", { label: "Tape loops", min: 1, max: 9, step: 1, value: 7, fmt: function (v) { return v + (v === 1 ? " loop" : " loops"); }, on: function () { if (w.renderLoops) w.renderLoops(); if (run && !w.inMorph && w.P.cue !== "cued") run.rebuild(); } });
@@ -388,6 +412,23 @@
         ["chRing", { label: "Ring length", min: .3, max: 2.5, step: .01, value: 1, fmt: function (v) { return "x" + v.toFixed(2); } }],
         ["chLevel", { label: "Level", min: 0, max: 2, step: .01, value: 1, fmt: fmtPct }],
         ["chWidth", { label: "Stereo width", min: 0, max: 1, step: .01, value: .8, fmt: fmtPct }]]);
+    // the struck bell: one bell that tolls by itself or is struck by hand, over everything else (run.strike below)
+    var NOTEN = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"], OWN = { kbell: TEMPLE.korean.ref, jbell: TEMPLE.japanese.ref, cbell: 258, sbowl: TEMPLE.bowl.ref };   // cbell: the prime the bell editor gives it
+    // the note it sounds (its lowest long tone; a church bell's strike note) as a MIDI number, not always whole
+    w.bellNote = function () { var k = w.P.sbKind, my = k === "mybell" && myBell(); if (w.P.sbPitch === "own") return 69 + 12 * Math.log2((my ? my.ref : OWN[k] || OWN.kbell) / 440) + (w.P.sbNote || 0); return 41 + ((+w.P.key - 5 + 12) % 12) + (w.P.sbNote || 0) + (k === "sbowl" ? 24 : k === "mybell" ? myUp() : 0); };
+    function noteFmt(v) { if (!w.c.sbNote) return ""; var n = w.bellNote() - (w.P.sbNote || 0) + v, r = Math.round(n); return NOTEN[(r % 12 + 12) % 12] + (Math.floor(r / 12) - 1) + (Math.abs(n - r) > .05 ? " or so" : "") + (v ? " (" + (v > 0 ? "+" : "−") + Math.abs(v) + ")" : ""); }
+    function bellLook() { var o = w.c.sbNote && w.c.sbNote.el.querySelector("output"); if (o) o.textContent = noteFmt(w.P.sbNote); }
+    soundMenu("Struck bell: one bell that tolls, or that you strike", "amb-sbm", "sb", null, null, [
+        ["sbLvl", { label: "Bell level", min: 0, max: 2, step: .01, value: 1, fmt: fmtPct }],
+        ["sbKind", { label: "Bell", value: "kbell" }, [["kbell", "Korean temple bell"], ["jbell", "Japanese temple bell"], ["cbell", "Church bell"], ["sbowl", "Singing bowl"], ["mybell", "My bell (from the bell editor)"]]],
+        ["sbPitch", { label: "Pitch", value: "key" }, [["key", "In the key"], ["own", "The bell's own"]]],
+        ["sbNote", { label: "Note", min: -12, max: 24, step: 1, value: 0, fmt: noteFmt }],
+        ["sbEvery", { label: "Tolls", min: 0, max: 120, step: 1, value: 0, fmt: function (v) { return v < 3 ? "only by hand" : "every " + fmtS(v); } }],
+        ["sbVary", { label: "Unevenly", min: 0, max: 1, step: .01, value: .2, fmt: function (v) { return v < .01 ? "like a clock" : "±" + Math.round(v * 60) + "%"; } }],
+        ["sbHard", { label: "Striker", min: 0, max: 1, step: .01, value: .5, fmt: function (v) { return v < .3 ? "soft" : v < .7 ? "medium" : "hard"; } }]]);
+    (function () { var box = w.host.querySelector(".amb-sbmck"), b = button(box, "Strike", function () { w.strikeBell(); }, "btn-primary amb-strike"); b.title = "Strike the bell now. Starts the generator if it is not playing.";
+      ["sbKind", "sbPitch", "key"].forEach(function (k) { w.c[k].el.addEventListener("change", bellLook); }); setInterval(function () { if (w.c.sbNote.el.clientWidth) bellLook(); }, 500); })();   // the key and the edited bell can also change from elsewhere
+    w.strikeBell = function () { if (run) { run.strike(); return; } var n = 0, iv = setInterval(function () { if (run || ++n > 100) clearInterval(iv); if (run) run.strike(); }, 50); w.start(); };
     soundMenu("Cymbal swells: which cymbals, backwards or forwards, level, speed, width", "amb-cym", "cymSet",
       [["crash16-edge", "16\" crash"], ["crash13-edge", "13\" crash"], ["hat-open", "Open hi-hat"], ["china", "China"], ["ride20-bow", "20\" ride (bow)"], ["ride20-bell", "20\" ride (bell)"], ["ride17-bow", "17\" ride"]],
       [1, 1, 1, 1, 0, 0, 0], [
@@ -397,7 +438,7 @@
         ["cyVary", { label: "Speed varies by", min: 0, max: .5, step: .01, value: .25, fmt: function (v) { return "±" + Math.round(v * 100) + "%"; } }],
         ["cyWidth", { label: "Stereo width", min: 0, max: 1, step: .01, value: .7, fmt: fmtPct }]]);
     // ---- per-loop instruments and octaves; the drone voice; slow LFOs (after Vital: several at once, each with a target and an amount)
-    var INSTS = [["same", "(as Loop notes on)"], ["dvoice", "Drone voice"], ["piano", "Piano"], ["rhodes", "Electric piano"], ["flute", "Flute"], ["cbell", "Church bell"], ["kbell", "Korean temple bell"], ["jbell", "Japanese temple bell"], ["mbar", "Bass metal bar"], ["wbar", "Bass wooden bar"], ["chime", "Chime tube"], ["bell", "Synth bell"]];
+    var INSTS = [["same", "(as Loop notes on)"], ["dvoice", "Drone voice"], ["piano", "Piano"], ["rhodes", "Electric piano"], ["flute", "Flute"], ["cbell", "Church bell"], ["kbell", "Korean temple bell"], ["jbell", "Japanese temple bell"], ["sbowl", "Singing bowl"], ["mybell", "My bell (from the bell editor)"], ["hammond", "Organ"], ["softly", "Soft swell"], ["glass", "Bowed glass"], ["woodbar", "Wooden bars (marimba range)"], ["metalbar", "Metal bars (vibraphone range)"], ["mbar", "Bass metal bar"], ["wbar", "Bass wooden bar"], ["chime", "Chime tube"], ["bell", "Synth bell"]];
     w.P.loopVel = [];   // loopVel[i][j] = level 0..1.5 of note j of loop i's set, unset = 1
     w.P.loopSet = []; w.P.loopOrd = [];   // loopSet[i] = semitones from the loops' root, in written order, or unset (the scale); loopOrd[i] "written" | "random"
     w.P.loopInst = []; w.P.loopOct = []; w.P.loopLvl = [];   // loopLvl 0..2, unset = 1
@@ -472,7 +513,7 @@
     dNum("wtPos", { label: "Scan position", min: 0, max: 3, step: .01, value: 1.5, fmt: function (v) { return DR && DR.T[w.P.dtype] ? DR.T[w.P.dtype].pos[1](v) : ["sine", "triangle", "pulse", "hollow"][Math.round(v)] + " " + v.toFixed(2); } }, wvC);
     dNum("wtMove", { label: "Scan movement", min: 0, max: 1, step: .01, value: 1, fmt: function (v) { return DR && DR.T[w.P.dtype] ? DR.T[w.P.dtype].move[1](v) : v < .01 ? "still" : Math.round(v * 100) + "%"; } }, wvC);
     if (DR) { var dKind = function () { return w.P.dtype; }, dOld = { pos: ["Scan position", dKnobs.wtPos.fmt], move: ["Scan movement", dKnobs.wtMove.fmt] };   // two knobs change their meaning with the kind
-      DR.labels(dKind, { pos: w.c.wtPos, move: w.c.wtMove }, dOld); }
+      dNum("wtAge", DR.AGE, wvC); DR.labels(dKind, { pos: w.c.wtPos, move: w.c.wtMove, age: w.c.wtAge }, dOld); }
     dNum("wtHarm", { label: "Harmonics kept", min: 1, max: 48, log: true, value: 48, fmt: function (v) { return v > 47 ? "all" : "to about " + Math.round(v); } }, wvC);
     dNum("wtCut", { label: "Drone filter", min: .1, max: 8, log: true, value: 3, fmt: function (v) { return "x" + v.toFixed(2); } }, wvC);
     w.P.voices = mkVoices(VOICINGS[w.P.dtype]); w.renderVoices();
@@ -501,13 +542,14 @@
     var TG = [], TK = {}, eng = null, modCost = null, pushed = {};
     function target(g, k, label, span, o) { var t = Object.assign({ g: g, k: k, label: label, span: span }, o || {}); TG.push(t); TK[k] = t; }
     function fromCtl(g, ks) { ks.forEach(function (k) { var c = w.c[k], R = { shimT: [600, 12000], bright: [600, 18000], taTone: [400, 12000], dvA: [.05, 20], dvR: [.3, 40], dvCut: [150, 8000] }[k], lo = R ? R[0] : +c.input.min, hi = R ? R[1] : +c.input.max;
-      target(g, k, (g === "Wind chimes" || g === "Cymbal swells" || g === "Drone voice" ? g + ": " : "") + c.el.querySelector(".sk-cl").textContent, R ? Math.log2(hi / lo) / 2 : (hi - lo) / 2, { lo: lo, hi: hi, log: !!R }); }); }
+      target(g, k, (g === "Struck bell" || g === "Wind chimes" || g === "Cymbal swells" || g === "Drone voice" ? g + ": " : "") + c.el.querySelector(".sk-cl").textContent, R ? Math.log2(hi / lo) / 2 : (hi - lo) / 2, { lo: lo, hi: hi, log: !!R }); }); }
     target("Drone and filters", "cutoff", "Drone filters", 2.5, { virt: 1 }); target("Drone and filters", "scan", "Wavetable scan", 1.5, { virt: 1 }); target("Drone and filters", "pan", "Drone-voice pan", 1, { virt: 1 });
+    if (w.c.wtAge) { fromCtl("Drone and filters", ["wtAge"]); TK.wtAge.hide = function () { return w.P.dtype !== "bell"; }; }   // the held bell's moment
     fromCtl("Levels and effects", ["drone", "noise", "verb", "echo", "fb", "drive", "bright", "swell", "rate"]);
     if (w.layers) ["noise2", "noise3", "noise4", "drone2", "drone3"].forEach(function (k) { fromCtl("Levels and effects", [k]); TK[k].hide = function () { return w.layers.absent(k); }; });
     if (w.c.shim) fromCtl("Levels and effects", ["shim", "shimT", "f2mix", "f2time", "f2fb"]);
     if (w.c.cell) fromCtl("Cell", ["cell", "cellTempo", "cellGap", "cellLeg", "cellProb", "cellVel", "cellRubA", "cellTmpA", "cellLock"].concat(AmbientCell.CH));
-    fromCtl("Wind chimes", ["chimes", "chHard", "chRing", "chLevel", "chWidth"]); fromCtl("Cymbal swells", ["cymbals", "cyLevel", "cyRev", "cySpeed", "cyVary", "cyWidth"]); fromCtl("Drone voice", ["dvA", "dvH", "dvR", "dvCut", "dvLvl"]);
+    fromCtl("Struck bell", ["sbLvl", "sbEvery", "sbHard"]); fromCtl("Wind chimes", ["chimes", "chHard", "chRing", "chLevel", "chWidth"]); fromCtl("Cymbal swells", ["cymbals", "cyLevel", "cyRev", "cySpeed", "cyVary", "cyWidth"]); fromCtl("Drone voice", ["dvA", "dvH", "dvR", "dvCut", "dvLvl"]);
     if (w.c.taMix) { fromCtl("Tape delay and long piece", ["taMix", "taTime", "taFb", "taTone", "jumpLvl"]); fromCtl("Drone and filters", ["jiHz"]); TK.taMix.label = "Tape delay level"; TK.taTime.label = "Tape delay: time"; TK.taFb.label = "Tape delay: feedback"; TK.taTone.label = "Tape delay: tone"; }
     if (!SHOW) TG.forEach(function (t) { if (t.g === "Cymbal swells") t.hide = function () { return true; }; });
     ["cellTrn", "cellOctP", "cellOctN"].forEach(function (k) { if (TK[k]) TK[k].label = "Cell: " + TK[k].label; });
@@ -540,7 +582,7 @@
       if (p.zero) { w.loadSettings(w.zeroSettings()); w.zeroed = true; return; }
       if (p.saved) { if (window.AMB_DEFAULT && w.loadSettings) w.loadSettings(AMB_DEFAULT.v); return; }
       if (w.layers) w.layers.clear(); if (w.c.energy) w.c.energy.set(0);
-      ["pace", "fb", "drive", "bright", "cymbals", "shim", "f2", "wtPos", "wtMove", "wtHarm", "wtCut"].forEach(function (k) { if (!(k in p.set) && w.c[k]) w.c[k].set({ wtPos: 1.5, wtMove: 1, wtHarm: 48, wtCut: 3, shim: 0, f2: "off", pace: 1, fb: .4, drive: 0, bright: 18000, cymbals: 0 }[k]); });
+      ["pace", "fb", "drive", "bright", "cymbals", "sbEvery", "shim", "f2", "wtPos", "wtMove", "wtAge", "wtHarm", "wtCut"].forEach(function (k) { if (!(k in p.set) && w.c[k]) w.c[k].set({ wtPos: 1.5, wtMove: 1, wtAge: 2, wtHarm: 48, wtCut: 3, shim: 0, f2: "off", pace: 1, fb: .4, drive: 0, bright: 18000, cymbals: 0, sbEvery: 0 }[k]); });
       SDK.forEach(function (k) { w.c[k].set(1); }); w.c.loopsLvl.set(1); w.c.room.set(.5); if (w.c.cell) w.c.cell.set(0); if (w.renew) w.renew();
       Object.keys(TK_).forEach(function (k) { if (w.c[k] && !(k in p.set)) w.c[k].set(TK_[k]); });
       for (var k in p.set) if (w.c[k]) w.c[k].set(p.set[k]);
@@ -552,7 +594,7 @@
     // Zero: every level down and every setting neutral. Raise Drone and it is one sine on the key note; raise loop 1's fader and it is one loop
     w.zeroSettings = function () {
       var v = {}, keep = /^(stopMode|stopT|trans|voice:|cell:|lfo:|en:\w+:from)/; Object.keys(w.startSettings).forEach(function (k) { if (!keep.test(k)) v[k] = w.startSettings[k]; });
-      ["drone", "noise", "verb", "room", "echo", "fb", "chimes", "cymbals", "drive", "shim", "f2mix", "cell", "ddet", "wtPos", "wtMove", "swell", "energy", "spread"].forEach(function (k) { v[k] = 0; });
+      ["drone", "noise", "verb", "room", "echo", "fb", "chimes", "cymbals", "sbEvery", "drive", "shim", "f2mix", "cell", "ddet", "wtPos", "wtMove", "swell", "energy", "spread"].forEach(function (k) { v[k] = 0; });
       v.fb = Math.max(0, +w.c.fb.input.min || 0); v.key = "0"; v.mode = "major"; v.dtype = "pad"; v.loops = 1; v.density = 1; v.pace = 1; v.bright = 18000; v.f2 = "off"; v.wtCut = 1; v["voice:1:st"] = 0; v["voice:1:ct"] = 0; v["voice:1:lvl"] = .5;
       for (var i = 0; i < 10; i++) v["eq:" + i] = 0; for (i = 1; i < 10; i++) v["loop:" + i + ":lvl"] = 0;
       Object.keys(v).forEach(function (k) { var m = /^en:(\w+):on$/.exec(k); if (m) v["en:" + m[1] + ":from"] = v[m[1]]; }); return v; };
@@ -647,10 +689,10 @@
       mlp.type = "lowpass"; mlp.Q.value = -3; mlp.frequency.value = w.P.bright; lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .003; lim.release.value = .25;
       var spk = window.Speakers ? Speakers.fit(c) : null; comp.connect(mlp); if (spk) { mlp.connect(spk.input); spk.output.connect(lim); } else mlp.connect(lim); lim.connect(out);   // fitted to the listener's speakers (speakers.js)
       var drvNow = -1; function setDrive(v) { if (Math.abs(v - drvNow) < .004 && v) return; drvNow = v; var k = 1 + v * 14, n = 2049, a = new Float32Array(n); for (var i = 0; i < n; i++) { var x = i / (n - 1) * 2 - 1; a[i] = v < .01 ? x : Math.tanh(k * x) / Math.tanh(k); } mix4.forEach(function (m) { m.drv.curve = a; if (m.drv.oversample !== "4x") m.drv.oversample = "4x"; m.dmk.gain.setTargetAtTime(1 / (1 + v * 2.2), c.currentTime, .1); }); }
-      var notesB = c.createGain(), chimeB = c.createGain(), cymB = c.createGain(), cellB = c.createGain(), sends = {}, hubs = {};
+      var notesB = c.createGain(), chimeB = c.createGain(), cymB = c.createGain(), bellB = c.createGain(), cellB = c.createGain(), sends = {}, hubs = {};
       notesB.gain.value = w.P.loopsLvl; cellB.gain.value = w.c.cell ? w.P.cell : 0;
       function hub(n, id) { var h = c.createGain(); hubs[id] = h; n.connect(h); mix4.forEach(function (m, i) { var g = c.createGain(), k = "sd" + id + "DREF"[i]; g.gain.value = w.c[k] ? w.P[k] : 1; h.connect(g); g.connect(m.src); sends[k] = g; }); }
-      hub(notesB, "Loops"); hub(chimeB, "Chimes"); hub(cymB, "Cym"); var cellOut = c.createGain(); cellB.connect(cellOut); hub(cellOut, "Cell");   // the Cell panel’s cell and the cell board together
+      hub(notesB, "Loops"); hub(chimeB, "Chimes"); hub(cymB, "Cym"); hub(bellB, "Bell"); var cellOut = c.createGain(); cellB.connect(cellOut); hub(cellOut, "Cell");   // the Cell panel’s cell and the cell board together
       var roomF = c.createBiquadFilter(); roomF.type = "peaking"; roomF.Q.value = .5;
       function pushRoom(now) { var up = Math.min(1, (w.layers ? w.layers.droneUp(V) : V("drone")) / .25); (now ? function (p, v) { p.value = v; } : to)(roomF.gain, -12 * w.P.room * up, .3); (now ? function (p, v) { p.value = v; } : to)(roomF.frequency, mtof(41 + ((+w.P.key - 5 + 12) % 12)) * 4, .3); }
       var gate1 = { noise: c.createGain(), drone: c.createGain() }, droneSum = c.createGain(); if (w.layers) ["noise", "drone"].forEach(function (k) { gate1[k].gain.value = w.layers.gate(k, 1); });   // gate1 = mute / solo of layer 1
@@ -686,7 +728,7 @@
         function osc(dt) { var o = c.createOscillator(); o.frequency.value = d.hz; o.detune.value = dt * w.P.ddet; os.push({ o: o, dt: dt }); return o; }
         lp.type = "lowpass"; lp.frequency.value = d.f0 = Math.max(30, Math.min(18000, d.base * w.P.wtCut));
         if (DR && DR.T[kind]) {
-          lp.Q.value = .3; d.ph = j * 1.7; d.kind = kind; d.src = DR.make(c, kind, { hz: d.hz, j: j, ph: d.ph, keep: w.harmGain, bank: organBank, q: function (p) { return p === "ddet" ? w.P.ddet : p === "move" ? w.P.wtMove : w.P.wtHarm; }, at: function () { return [drone.indexOf(d), drone.length]; } });
+          lp.Q.value = .3; d.ph = j * 1.7; d.kind = kind; d.src = DR.make(c, kind, { hz: d.hz, j: j, ph: d.ph, keep: w.harmGain, bank: organBank, q: function (p) { return p === "ddet" ? w.P.ddet : p === "move" ? w.P.wtMove : p === "age" ? V("wtAge") : w.P.wtHarm; }, at: function () { return [drone.indexOf(d), drone.length]; } });
           d.os = os = d.src.os; d.src.out.connect(lp); d.src.tick(c.currentTime, d.pos = Math.max(0, Math.min(3, w.P.wtPos)));
         } else if (pad) {
           lp.Q.value = .3; d.ph = j * 1.7; d.gs = [];
@@ -705,7 +747,7 @@
       function loadPad() { padWaves = w.droneFrames().map(function (f) { return mkWave(f[1]); }); }
       function sawOsc(o) { if (w.P.wtHarm > 47 || !SK.wtFrames) { if (o.type !== "sawtooth") o.type = "sawtooth"; } else o.setPeriodicWave(sawWave || (sawWave = mkWave(SK.wtFrames()[2][1]))); }
       function harm() { if (harmWas === w.P.wtHarm) return; harmWas = w.P.wtHarm; sawWave = null; padWaves = null; if (pad) loadPad(); drone.concat(dying).forEach(function (d) { if (d.src) { if (!d.gone) d.src.harm(); return; } d.os.forEach(function (x, k) { if (!d.gs) sawOsc(x.o); else { if (!padWaves) loadPad(); x.o.setPeriodicWave(padWaves[k]); } }); }); }
-      var soloed = false; function solo(x) { if (x === soloed) return; soloed = x; [[notesB, "Loops"], [chimeB, "Chimes"], [cymB, "Cym"], [roomF, "Noise"], [cellOut, "Cell"]].concat(jumpB ? [[jumpB, "Jump"]] : []).forEach(function (n) { if (x) n[0].disconnect(hubs[n[1]]); else n[0].connect(hubs[n[1]]); }); if (x) dly.output.disconnect(comp); else dly.output.connect(comp); wet.gain.setTargetAtTime(x ? 0 : V("verb") * 1.4, c.currentTime, .05); echoG.gain.setTargetAtTime(x ? 0 : V("echo"), c.currentTime, .05); dry.gain.setTargetAtTime(1 - (x ? 0 : V("verb") * .6), c.currentTime, .05); if (fx2) pushFx(); if (tech) tech.solo(); }
+      var soloed = false; function solo(x) { if (x === soloed) return; soloed = x; [[notesB, "Loops"], [chimeB, "Chimes"], [cymB, "Cym"], [bellB, "Bell"], [roomF, "Noise"], [cellOut, "Cell"]].concat(jumpB ? [[jumpB, "Jump"]] : []).forEach(function (n) { if (x) n[0].disconnect(hubs[n[1]]); else n[0].connect(hubs[n[1]]); }); if (x) dly.output.disconnect(comp); else dly.output.connect(comp); wet.gain.setTargetAtTime(x ? 0 : V("verb") * 1.4, c.currentTime, .05); echoG.gain.setTargetAtTime(x ? 0 : V("echo"), c.currentTime, .05); dry.gain.setTargetAtTime(1 - (x ? 0 : V("verb") * .6), c.currentTime, .05); if (fx2) pushFx(); if (tech) tech.solo(); }
       function droneOn() {
         drone.forEach(dropVoice); drone = []; kind = w.P.dtype; pad = kind === "pad" && !!SK.wtFrames;
         if (pad && !padWaves) loadPad();
@@ -740,7 +782,7 @@
       }
       droneOn();
       var lay = w.layers ? w.layers.engine({ c: c, V: V, hz: voiceHz, noiseOut: roomF, droneOut: droneSum, noiseBed: noiseBed, XF: XF, AMB: AMB, frames: w.droneFrames, bank: organBank, gate1: function (k, x) { gate1[k].gain.setTargetAtTime(x, c.currentTime, .05); }, room: function () { pushRoom(); } }) : null;
-      var SAMPLED = { piano: 1, rhodes: 1, flute: 1 };
+      var SAMPLED = { piano: 1, rhodes: 1, flute: 1, hammond: 1 };   // the organ is the band's, built from tonebars (no recording)
       function instOf(li, D) { var S = D && D.S || w.P, x = S.loopInst[li]; return x && x !== "same" ? x : S.inst; }
       function useBank() { var want = []; for (var i = 0; i < 9; i++) { var x = instOf(i); if (SAMPLED[x] && want.indexOf(x) < 0) want.push(x); } if (w.c.cell && SAMPLED[w.P.cellInst] && want.indexOf(w.P.cellInst) < 0) want.push(w.P.cellInst); if (jumpB && w.P.jumpLvl > .003 && SAMPLED[w.P.jumpInst] && want.indexOf(w.P.jumpInst) < 0) want.push(w.P.jumpInst); if (w.clips) w.clips.insts().forEach(function (x) { if (SAMPLED[x] && want.indexOf(x) < 0) want.push(x); }); if (!want.length) return;
         loadBank(c).then(function (b) { return b.load(want).then(function () { if (!dead) bank = b; }); }).catch(function () {}); }
@@ -752,7 +794,7 @@
         sound(inst, m, t, e.v, lb, S, inst === "flute" ? 3 : 4); }
       function sound(inst, m, t, v, lb, S, dur) {
         if (inst === "dvoice") return droneVoice(m, t, v, lb);
-        if (VOICES[inst]) { var VO = VOICES[inst]; return VO.play(c, lb, m + VO.oct, t, v, S); }
+        if (VOICES[inst]) { var VO = VOICES[inst]; return VO.play(c, lb, m + VO.oct, t, v, S, dur); }
         if (SAMPLED[inst] && bank && bank.has(inst)) return bank.play(inst, { midi: m, vel: v, dur: dur }, t, lb);
         bell(c, lb, m, t, v, 7); }
       // the cell: one melody, varied each time (ambient-cell.js). Its own notes sound through its own level and sends
@@ -761,7 +803,7 @@
         play: function (st, t, dur, v) { var m = loopRoot() + st + 12 * w.P.cellBase; if (m < 12 || m > 120) return; var cb = tech ? tech.worn(cellB, t, Math.floor(t / 10)) : cellB; if (!cb) return; if (w.take && w.take.on) w.take.note(9, m, v, t, w.P.cellInst); if (w.onNote) w.onNote(9, m, v, t); sound(w.P.cellInst, m, t, v, cb, w.P, dur); } }) : { tick: function () {}, ask: function () {}, last: null };
       // the cell board (ambient-clips.js): cells of their own, outside the presets
       var clipE = w.clips ? w.clips.begin({ ctx: c, out: cellOut, load: function () { if (!dead) useBank(); }, pcs: function () { return w.scalePcs(); },
-        play: function (S, st, t, dur, v, g, li) { var m = loopRoot() + st + 12 * S.cellBase; if (m < 12 || m > 120) return; if (tech) { g = tech.worn(g, t, Math.floor(t / 10)); if (!g) return; } if (w.take && w.take.on) w.take.note(li, m, v, t, S.cellInst); if (w.onNote) w.onNote(li, m, v, t); sound(S.cellInst, m, t, v, g, w.P, dur); } }) : { tick: function () {} };
+        play: function (S, st, t, dur, v, g, li) { var m = loopRoot() + st + 12 * S.cellBase; if (m < 12 || m > 120) return; if (tech) { g = tech.worn(g, t, Math.floor(t / 10)); if (!g) return; } if (w.take && w.take.on) w.take.note(li, m, v, t, S.cellInst); if (w.onNote && li !== 26) w.onNote(li, m, v, t); sound(S.cellInst, m, t, v, g, w.P, dur); } }) : { tick: function () {} };
       // the drone voice: the drone's sound (detuned saws, or the scanned wavetable) as a note with its own attack, hold and release,
       // through a low-pass the LFOs can move; panned by the LFO aimed at "Drone-voice pan"
       var dvs = [], dvWaves = null;
@@ -817,6 +859,19 @@
           MODAL.chime(c, pn, mtof(m), tt, lvl * (.35 + .65 * Math.random()), V("chHard"), V("chRing")); (function (p, d) { setTimeout(function () { try { p.disconnect(); } catch (x) {} }, d); })(pn, (tt - now + 60) * 1000);
           if (w.onNote) w.onNote("chime", m, lvl, tt); if (w.take && w.take.on) w.take.event("chime", "tube " + m, { playbackRate: { value: 1 } }, pn); tt += (.15 + Math.random() * 1.1) / (.4 + V("chimes")); }
       }
+      // the struck bell. Strikes add up, as on a real bell, but only the last five ring on (.4: a church bell's many partials peak far higher than a temple bell's): a deep bell rings for over a minute, and each strike is a dozen oscillators or more
+      var nextToll = c.currentTime + 1.5, tollEvery = 0, rings = [];
+      function strikeBell(t, v) {
+        var k = w.P.sbKind, n = w.bellNote(), f = mtof(n), g = c.createGain(), west = k === "cbell" || (k === "mybell" && window.BellEditor && BellEditor.state().base === "church"), lv = v * V("sbLvl") * (west ? .4 : 1); if (lv < .004) return; g.connect(bellB);
+        var os = (k === "cbell" ? MODAL.bell(c, g, f * bellRows(w.P.btype || "westminster")[4][0], t, lv, V("sbHard"), null, "w-" + (w.P.btype || "westminster")) : MODAL.bell(c, g, f, t, lv, V("sbHard"), null, { jbell: "japanese", sbowl: "bowl", mybell: "mine" }[k] || "korean")).filter(Boolean), r = { g: g, os: os, left: os.length };
+        os.forEach(function (o) { var e = o.onended; o.onended = function () { e(); if (!--r.left) { g.disconnect(); rings = rings.filter(function (x) { return x !== r; }); } }; });
+        rings.push(r); if (rings.length > 5) { var old = rings.shift(); old.g.gain.setTargetAtTime(0, t, .8); old.os.forEach(function (o) { try { o.stop(t + 6); } catch (e) {} }); }
+        if (w.onNote) w.onNote("bell", n, lv, t); if (w.take && w.take.on) w.take.event("bell", k + " " + Math.round(n), { playbackRate: { value: 1 } }, { pan: { value: 0 } });
+      }
+      function toll(now) {
+        var ev = V("sbEvery"); if (ev < 3) { tollEvery = 0; return; } if (!tollEvery || Math.abs(ev - tollEvery) > .5) nextToll = tollEvery ? Math.min(nextToll, now + ev) : now + .3; tollEvery = ev; if (now + .1 < nextToll) return;
+        var t = Math.max(now + .02, nextToll); strikeBell(t, .75 + .25 * Math.random()); nextToll = t + ev * (1 + (Math.random() * 2 - 1) * .6 * w.P.sbVary);
+      }
       // cymbal swells: a recorded crash played backwards (it rises into the hit) or forwards, now and then; from the Drum Kits' recordings
       var nextCym = c.currentTime + 3, cymRev = {};
       function cymbal(now) {
@@ -831,7 +886,7 @@
           s.connect(g); g.connect(pn); pn.connect(cymB); s.start(); if (w.take && w.take.on) w.take.event(s.buffer === pair[1] ? "cymbal (backwards)" : "cymbal", name, s, pn); s.onended = function () { pn.disconnect(); }; }).catch(function () {});
       }
       function tick() {
-        if (dead) return; var now = c.currentTime; lfos(now); padScan(now); if (lay) lay.tick(now); if (quiet) return; gust(now); cymbal(now); if (tech) tech.tick(now); cellE.tick(now); clipE.tick(now);
+        if (dead) return; var now = c.currentTime; lfos(now); padScan(now); if (lay) lay.tick(now); if (quiet) return; gust(now); toll(now); cymbal(now); if (tech) tech.tick(now); cellE.tick(now); clipE.tick(now);
         olds = olds.filter(function (D) { if (now < D.end) return true; setTimeout(function () { D.x.output.disconnect(); }, 500); if (tech) D.B.forEach(function (b) { tech.drop(b.g); }); return false; });
         olds.concat([deck]).forEach(function (D) { D.loops.forEach(function (L, i) {
           for (;;) { var e = L.ev[D.next[i]], t = D.t0 + D.cyc[i] * L.len + e.at; if (t > now + .2) break; if (t >= now - .05) play(e, t, i, D); D.next[i]++; if (D.next[i] >= L.ev.length) { D.next[i] = 0; D.cyc[i]++; } }
@@ -880,8 +935,8 @@
           calm = Math.sqrt(sq / buf.length) < 1e-4 ? calm + 1 : 0; if (calm >= 4 || Date.now() - t0w > 300000) { clearInterval(iv2); w.hardStop(); } }, 250);
       }
       var take = null;
-      function taps() { return [["Master (as heard)", lim], ["Loop notes", notesB], ["Wind chimes", chimeB], ["Cymbal swells", cymB], ["Drone", droneSum], ["Noise bed", roomF], ["Reverb return", revSum], ["Echo return", dly.output], ["Cell", cellOut]].concat(jumpB ? [["Long piece", jumpB]] : []); }
-      run = { layers: lay, tech: tech, cell: cellE, sends: sends, nodes: function () { return Object.assign({}, hubs, { D: dry, R: revSum, E: dly.output, F: fx2 && fx2.delayOut(), S: fx2 && fx2.shimmerOut, comp: comp, lim: lim }); }, reduction: function () { return [comp.reduction, lim.reduction]; }, push: push, harm: harm, solo: solo, drone: function () { return drone; }, voices: syncVoices, recolor: function () { if (bed.recolor) bed.recolor(w.P.color); }, windDown: windDown, stopping: false, taps: taps, setTake: function (t) { take = t; }, loopsNow: function () { return deck.loops; }, deck: function () { return deck; }, decks: function () { return 1 + olds.length; }, repitch: repitch, snap: snap, crossLoops: crossLoops, crossReverb: crossReverb, morphVoices: morphVoices, fadeIn: fadeIn,
+      function taps() { return [["Master (as heard)", lim], ["Loop notes", notesB], ["Wind chimes", chimeB], ["Cymbal swells", cymB], ["Struck bell", bellB], ["Drone", droneSum], ["Noise bed", roomF], ["Reverb return", revSum], ["Echo return", dly.output], ["Cell", cellOut]].concat(jumpB ? [["Long piece", jumpB]] : []); }
+      run = { strike: function () { strikeBell(c.currentTime + .02, 1); }, bellRings: function () { return rings; }, layers: lay, tech: tech, cell: cellE, sends: sends, nodes: function () { return Object.assign({}, hubs, { D: dry, R: revSum, E: dly.output, F: fx2 && fx2.delayOut(), S: fx2 && fx2.shimmerOut, comp: comp, lim: lim }); }, reduction: function () { return [comp.reduction, lim.reduction]; }, push: push, harm: harm, solo: solo, drone: function () { return drone; }, voices: syncVoices, recolor: function () { if (bed.recolor) bed.recolor(w.P.color); }, windDown: windDown, stopping: false, taps: taps, setTake: function (t) { take = t; }, loopsNow: function () { return deck.loops; }, deck: function () { return deck; }, decks: function () { return 1 + olds.length; }, repitch: repitch, snap: snap, crossLoops: crossLoops, crossReverb: crossReverb, morphVoices: morphVoices, fadeIn: fadeIn,
         detune: function () { drone.forEach(function (d) { d.g.gain.setTargetAtTime(voiceGain(d.v), c.currentTime, .1); d.os.forEach(function (x) { x.o.detune.setTargetAtTime(x.dt * w.P.ddet + d.mc, c.currentTime, .06); }); }); }, ctx: c, bed: bed, dry: dry, wet: wet, echoG: echoG, droneG: droneG, noiseG: noiseG, rev: { set: function (o) { rev.set(o); } },
         rebuild: rebuild, rebuildSoon: function () { clearTimeout(rbT); rbT = setTimeout(function () { if (!dead) rebuild(); }, 400); }, setFb: setFb, setDrive: setDrive, mlp: mlp, retune: function () { pushRoom(); if (paintedRoot !== rootNow()) w.renderVoices(); droneOn(); if (lay) lay.retune(.5); rebuild(); }, inst: useBank };
       return function () {
@@ -903,7 +958,7 @@
   function Modal(host) {
     var w = K.Base(host, "Bells, chimes and bass bars (models)"), out = null, iv = 0;
     w.knobView && w.knobView();
-    w.pick("model", "Instrument", [["bell", "Church bell (in progress)"], ["kbell", "Korean temple bell"], ["jbell", "Japanese temple bell"], ["vbell", "Vietnamese temple bell (for now, the Japanese model)"], ["chime", "Chime tube"], ["mbar", "Bass metal bar"], ["wbar", "Bass wooden bar"]], "chime");
+    w.pick("model", "Instrument", [["bell", "Church bell (in progress)"], ["kbell", "Korean temple bell"], ["jbell", "Japanese temple bell"], ["vbell", "Vietnamese temple bell (for now, the Japanese model)"], ["sbowl", "Singing bowl (struck)"], ["chime", "Chime tube"], ["mbar", "Bass metal bar"], ["wbar", "Bass wooden bar"]], "chime");
     w.num("note", { label: "Note", min: 24, max: 72, step: 1, value: 45, fmt: function (v) { return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][v % 12] + (Math.floor(v / 12) - 1) + " (" + Math.round(mtof(v)) + " Hz)"; } });
     w.num("hard", { label: "Strike", min: 0, max: 1, step: .01, value: .4, fmt: function (v) { return v < .3 ? "soft" : v < .7 ? "medium" : "hard"; } });
     w.num("ring", { label: "Ring length", min: .3, max: 2.5, step: .01, value: 1, fmt: function (v) { return "x" + v.toFixed(2); } });
@@ -911,14 +966,14 @@
     w.num("beat", { label: "Temple-bell beat", min: 0, max: 1, step: .01, value: .5, fmt: function (v) { return v < .2 ? "faint (listener in line with the strike)" : v < .7 ? "clear" : "deep"; } });
     w.P.level = 1;
     function strike(c, o, m, t, v) { var f = mtof(m), P = w.P;
-      var BT = { bell: "w-" + (w.P.btype || "westminster"), kbell: "korean", jbell: "japanese", vbell: "vietnamese" };
+      var BT = { bell: "w-" + (w.P.btype || "westminster"), kbell: "korean", jbell: "japanese", vbell: "vietnamese", sbowl: "bowl" };
       if (BT[P.model]) MODAL.bell(c, o, f, t, v, P.hard, null, BT[P.model], P.beat); else if (P.model === "chime") MODAL.chime(c, o, f, t, v, P.hard, P.ring); else MODAL.bar(c, o, f, t, v, P.model === "mbar", P.hard, P.ring); }
     button(w.tools, "Strike", function () { if (!w.running) w.start(); setTimeout(function () { if (out) strike(SK.ac(), out, w.P.note, SK.ac().currentTime + .02, 1); }, 60); }, "btn-outline-primary");
     w.view = K.viewer(w.body, { ms: 20 });
     w.onStart = function (c, o) {
       out = c.createGain(); out.gain.value = .9; out.connect(o); var next = c.currentTime + .1, i = 0;
       iv = setInterval(function () { var now = c.currentTime, P = w.P; if (now + .3 < next) return;
-        if (/bell/.test(P.model)) { strike(c, out, P.note, next, .8 + .2 * Math.random()); next += P.model === "bell" ? 3.2 : 12; }
+        if (/bell|sbowl/.test(P.model)) { strike(c, out, P.note, next, .8 + .2 * Math.random()); next += P.model === "bell" ? 3.2 : 12; }
         else if (P.model === "chime") { var set = [0, 2, 4, 7, 9]; strike(c, out, P.note + set[Math.floor(Math.random() * 5)], next, .35 + .65 * Math.random()); next += .15 + Math.random() * 1.2; }
         else { var seq = [0, 7, 12, 7, 0, 5, 10, 5]; strike(c, out, P.note - 12 + seq[i++ % 8], next, i % 4 === 1 ? 1 : .75); next += .6; } }, 50);
       return function () { clearInterval(iv); var g = out; out = null; setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 8000); };

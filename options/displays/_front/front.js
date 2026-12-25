@@ -14,7 +14,7 @@
   var clamp = Front.clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   Front.NOTE = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
   Front.MODE = { lydian: "Lydian", major: "major", pent: "major pentatonic", dorian: "Dorian", aeolian: "minor", minpent: "minor pentatonic", quartal: "stacked fourths" };
-  Front.INST = { piano: "piano", rhodes: "electric piano", flute: "flute", cbell: "church bells", kbell: "Korean temple bells", jbell: "Japanese temple bells", mbar: "metal bars", wbar: "wooden bars", chime: "chime tubes", bell: "synth bells", dvoice: "the drone's voice" };
+  Front.INST = { piano: "piano", rhodes: "electric piano", flute: "flute", cbell: "church bells", kbell: "Korean temple bells", jbell: "Japanese temple bells", sbowl: "singing bowls", mybell: "a bell of my own", hammond: "organ", softly: "soft swells", glass: "bowed glass", woodbar: "wooden bars", metalbar: "metal bars", mbar: "metal bars", wbar: "wooden bars", chime: "chime tubes", bell: "synth bells", dvoice: "the drone's voice" };
   Front.secs = function (s) { s = Math.round(s); return s < 60 ? s + " s" : Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); };
   // a slider that shows a value it does not own: get() is read whenever it is not being dragged
   Front.slider = function (o) {
